@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:8099",
   "browser": "chromium chromium",
-  "run_at": "2026-12-02T18:30:51.605Z",
+  "run_at": "2026-12-02T18:34:42.387Z",
   "results": [
     {
       "test_id": "T-01",
@@ -20,7 +20,7 @@
       "category": "language",
       "steps": "Open home page, click KK",
       "expected": "Kazakh h1 and <html lang=\"kk\">",
-      "actual": "html lang=kk; h1=\"Сәлем, мен Санжар Байдавлетовпін.\"",
+      "actual": "html lang=kk; h1=\"Сәлем! Мен — Санжар Байдавлетов.\"",
       "result": "PASS",
       "date": "2026-12-02",
       "evidence": "docs/evidence/T-02.png"
@@ -207,7 +207,51 @@
       "category": "performance",
       "steps": "Sum transferred bytes of home page with all assets; count requests",
       "expected": "Under 120 KB and no third-party requests",
-      "actual": "37.1 KB, hosts: 127.0.0.1:8099",
+      "actual": "37.6 KB, hosts: 127.0.0.1:8099",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-20",
+      "ac_id": "AC-06",
+      "category": "navigation",
+      "steps": "Block localStorage, open the 404 page in RU, read the href of its \"Home\" button and brand link",
+      "expected": "Both links carry ?lang=ru",
+      "actual": "hrefs: /index.html?lang=ru | /index.html?lang=ru",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-21",
+      "ac_id": "AC-06",
+      "category": "language",
+      "steps": "Open index.html?lang=ru, click KK, read the address bar, reload",
+      "expected": "URL shows lang=kk and the page stays Kazakh after reload",
+      "actual": "url=/index.html?lang=kk; after reload lang=kk",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-22",
+      "ac_id": "AC-09",
+      "category": "accessibility",
+      "steps": "Read the accessible name of each language button in each language",
+      "expected": "Name contains the visible text (KK/RU/EN) and the button has no conflicting lang attribute",
+      "actual": "accessible names contain the visible label in 3 languages; no lang attribute on buttons",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-23",
+      "ac_id": "AC-07",
+      "category": "i18n",
+      "steps": "Compare the static English text inside the HTML files with the English dictionary",
+      "expected": "Every data-i18n element in the HTML has the same text as i18n.en (no-JS fallback is not stale)",
+      "actual": "static English text equals i18n.en for every data-i18n element on 4 pages",
       "result": "PASS",
       "date": "2026-12-02",
       "evidence": ""

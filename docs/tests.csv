@@ -1,6 +1,6 @@
 test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
 T-01,AC-01,language,"Open home page, click RU","Russian h1 and <html lang=""ru"">","html lang=ru; h1=""Привет, я Санжар Байдавлетов.""",PASS,2026-12-02,docs/evidence/T-01.png,
-T-02,AC-02,language,"Open home page, click KK","Kazakh h1 and <html lang=""kk"">","html lang=kk; h1=""Сәлем, мен Санжар Байдавлетовпін.""",PASS,2026-12-02,docs/evidence/T-02.png,
+T-02,AC-02,language,"Open home page, click KK","Kazakh h1 and <html lang=""kk"">","html lang=kk; h1=""Сәлем! Мен — Санжар Байдавлетов.""",PASS,2026-12-02,docs/evidence/T-02.png,
 T-03,AC-03,language,"Open home page, click RU then EN","English h1 and <html lang=""en"">","html lang=en; h1=""Hi, I'm Sanzhar Baidavletov.""; aria-pressed(EN)=true",PASS,2026-12-02,docs/evidence/T-03.png,
 T-04,AC-04,responsive,"At 375x800 open all 3 pages in all 3 languages, measure horizontal overflow",scrollWidth <= viewport width on all 9 combinations,no horizontal overflow on 9/9 page-language combinations,PASS,2026-12-02,docs/evidence/T-04.png,
 T-05,AC-04,responsive,"Repeat the overflow check at 320, 768 and 1280 px (home, 3 languages)",No horizontal overflow at any width,"no overflow at 320, 768, 1280 px",PASS,2026-12-02,,
@@ -17,4 +17,8 @@ T-15,AC-11,links,Fetch every internal link and asset of the 4 pages; list every 
 T-16,AC-11,errors,Open /no-such-page.html; open /404.html directly in RU,Server shows the friendly 404 page (not a blank error); 404 page has a link home,"status=404; h1=""Страница не найдена""; home link visible=true",PASS,2026-12-02,docs/evidence/T-16.png,
 T-17,,security,"Inspect source for inline scripts, innerHTML, eval, CSP meta, third-party hosts","No inline script, no innerHTML/eval/document.write, CSP meta on every page, no third-party hosts loaded","4 pages: no inline scripts or handlers, CSP present; app.js uses textContent/setAttribute only",PASS,2026-12-02,,
 T-18,,browser,"Load every page in each language and collect console errors, page errors and failed requests",Zero errors,"0 console errors, 0 page errors, 0 failed requests over 9 page loads",PASS,2026-12-02,,
-T-19,,performance,Sum transferred bytes of home page with all assets; count requests,Under 120 KB and no third-party requests,"37.1 KB, hosts: 127.0.0.1:8099",PASS,2026-12-02,,
+T-19,,performance,Sum transferred bytes of home page with all assets; count requests,Under 120 KB and no third-party requests,"37.6 KB, hosts: 127.0.0.1:8099",PASS,2026-12-02,,
+T-20,AC-06,navigation,"Block localStorage, open the 404 page in RU, read the href of its ""Home"" button and brand link",Both links carry ?lang=ru,hrefs: /index.html?lang=ru | /index.html?lang=ru,PASS,2026-12-02,,
+T-21,AC-06,language,"Open index.html?lang=ru, click KK, read the address bar, reload",URL shows lang=kk and the page stays Kazakh after reload,url=/index.html?lang=kk; after reload lang=kk,PASS,2026-12-02,,
+T-22,AC-09,accessibility,Read the accessible name of each language button in each language,Name contains the visible text (KK/RU/EN) and the button has no conflicting lang attribute,accessible names contain the visible label in 3 languages; no lang attribute on buttons,PASS,2026-12-02,,
+T-23,AC-07,i18n,Compare the static English text inside the HTML files with the English dictionary,Every data-i18n element in the HTML has the same text as i18n.en (no-JS fallback is not stale),static English text equals i18n.en for every data-i18n element on 4 pages,PASS,2026-12-02,,

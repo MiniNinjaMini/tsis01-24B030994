@@ -169,7 +169,7 @@ test('AC-09', 'accessibility', 'Check every page and language: image alt, one h1
 test('AC-09', 'accessibility', 'Compute colour contrast of body text, lead, card text, button, active language button and footer in light and dark scheme', 'Every pair >= 4.5:1', async ({ browser }) => {
   const out = []; let min = 99;
   for (const scheme of ['light', 'dark']) {
-    const ctx = await browser.newContext({ colorScheme: scheme }); const page = await ctx.newPage();
+    const ctx = await browser.newContext({ colorScheme: scheme, reducedMotion: 'reduce' }); const page = await ctx.newPage();
     await open(null, page, 'en', 'learning.html');
     const pairs = await page.evaluate(() => {
       const rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number);
@@ -227,8 +227,8 @@ test('AC-11', 'errors', 'Open /no-such-page.html; open /404.html directly in RU'
   const status = res.status();
   await page.waitForSelector('html[lang=ru]');
   const h1 = await page.textContent('h1');
-  const home = await page.isVisible('a.btn[href$="index.html"]');
-  return { pass: [404, 200].includes(status) && h1 === 'Страница не найдена' && home, actual: `status=${status}; h1="${h1}"; home link visible=${home}`, shot: true };
+  const home = await page.isVisible('a.btn[href*="index.html"]');
+  return { pass: status === 404 && h1 === 'Страница не найдена' && home, actual: `status=${status}; h1="${h1}"; home link visible=${home}`, shot: true };
 });
 test('', 'security', 'Inspect source for inline scripts, innerHTML, eval, CSP meta, third-party hosts', 'No inline script, no innerHTML/eval/document.write, CSP meta on every page, no third-party hosts loaded', async () => {
   const bad = [];
@@ -255,6 +255,47 @@ test('', 'performance', 'Sum transferred bytes of home page with all assets; cou
   page.on('response', async (r) => { try { const b = await r.body(); bytes += b.length; hosts.add(new URL(r.url()).host); } catch (e) { /* ignore */ } });
   await page.goto(`${BASE}/index.html?lang=en`, { waitUntil: 'networkidle' });
   return { pass: bytes < 120 * 1024 && hosts.size === 1, actual: `${(bytes / 1024).toFixed(1)} KB, hosts: ${[...hosts].join(', ')}` };
+});
+
+test('AC-06', 'navigation', 'Block localStorage, open the 404 page in RU, read the href of its "Home" button and brand link', 'Both links carry ?lang=ru', async ({ browser }) => {
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/no-such-page.html?lang=ru`);
+  await page.waitForSelector('html[lang=ru]');
+  const hrefs = await page.$$eval('a.btn, a.brand', (a) => a.map((x) => x.getAttribute('href')));
+  await ctx.close();
+  return { pass: hrefs.length >= 2 && hrefs.every((h) => /lang=ru/.test(h)), actual: `hrefs: ${hrefs.join(' | ')}` };
+});
+test('AC-06', 'language', 'Open index.html?lang=ru, click KK, read the address bar, reload', 'URL shows lang=kk and the page stays Kazakh after reload', async ({ page }) => {
+  await page.goto(`${BASE}/index.html?lang=ru`);
+  await page.click('[data-testid=lang-kk]');
+  const url = page.url();
+  await page.reload();
+  await page.waitForSelector('html[lang]');
+  const lang = await page.getAttribute('html', 'lang');
+  return { pass: /lang=kk/.test(url) && lang === 'kk', actual: `url=${url.replace(BASE, '')}; after reload lang=${lang}` };
+});
+test('AC-09', 'accessibility', 'Read the accessible name of each language button in each language', 'Name contains the visible text (KK/RU/EN) and the button has no conflicting lang attribute', async ({ page }) => {
+  const bad = [];
+  for (const l of LANGS) {
+    await open(null, page, l);
+    const r = await page.$$eval('.langs button', (bs) => bs.map((b) => ({ vis: b.textContent.trim(), name: b.getAttribute('aria-label'), lang: b.getAttribute('lang') })));
+    r.forEach((b) => { if (!b.name.toLowerCase().includes(b.vis.toLowerCase()) || b.lang) bad.push(`${l}: ${JSON.stringify(b)}`); });
+  }
+  return { pass: bad.length === 0, actual: bad.length ? bad.join('; ') : 'accessible names contain the visible label in 3 languages; no lang attribute on buttons' };
+});
+test('AC-07', 'i18n', 'Compare the static English text inside the HTML files with the English dictionary', 'Every data-i18n element in the HTML has the same text as i18n.en (no-JS fallback is not stale)', async () => {
+  global.window = {}; delete require.cache[require.resolve('../src/assets/i18n.js')]; require('../src/assets/i18n.js');
+  const EN = global.window.I18N.en; const bad = [];
+  for (const f of [...PAGES, '404.html']) {
+    const h = fs.readFileSync(path.join(SRC, f), 'utf8');
+    for (const m of h.matchAll(/<(\w+)[^>]*\sdata-i18n="([^"]+)"[^>]*>([^<]*)</g)) {
+      const unescape = (x) => x.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+      if (!(m[2] in EN)) bad.push(`${f}: unknown key ${m[2]}`); else if (unescape(m[3].trim()) !== EN[m[2]]) bad.push(`${f}: ${m[2]} differs`);
+    }
+  }
+  return { pass: bad.length === 0, actual: bad.length ? bad.slice(0, 6).join('; ') : 'static English text equals i18n.en for every data-i18n element on 4 pages' };
 });
 
 (async () => {

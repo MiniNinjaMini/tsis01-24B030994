@@ -1,0 +1,25 @@
+T-01 PASS [AC-01] language: html lang=ru; h1="Привет, я Санжар Байдавлетов."
+T-02 PASS [AC-02] language: html lang=kk; h1="Сәлем, мен Санжар Байдавлетовпін."
+T-03 PASS [AC-03] language: html lang=en; h1="Hi, I'm Sanzhar Baidavletov."; aria-pressed(EN)=true
+T-04 PASS [AC-04] responsive: no horizontal overflow on 9/9 page-language combinations
+T-05 PASS [AC-04] responsive: no overflow at 320, 768, 1280 px
+T-06 PASS [AC-05] navigation: hidden=true, opened=true, expanded=true, closedAfterEsc=true, expanded=false
+T-07 PASS [AC-06] navigation: learning: lang=kk, h1="Пәндер"; contact: lang=kk, h1="Байланыс"
+T-08 PASS [AC-06] navigation: lang=ru; h1="Предметы"; page errors=0
+T-09 PASS [AC-07] content: all 8 sections present with text in kk, ru, en
+T-10 PASS [AC-07] i18n: 80 keys, kk/ru/en identical key sets, no untranslated strings
+T-11 PASS [AC-08] privacy: no private-data patterns on 9 page views; contact link=https://github.com/baiz170
+T-12 PASS [AC-09] accessibility: 9/9 page views: images have alt, exactly one h1, skip link first in tab order, language buttons named
+T-13 PASS [AC-09] accessibility: all checked pairs >= 4.5:1 in light and dark (lowest 6.15:1)
+T-14 PASS [AC-10] metadata: utf-8 charset, viewport, distinct titles and descriptions on 3 pages x 3 languages
+T-15 PASS [AC-11] links: 8 internal URLs answered 200; 3 external https links (https://github.com/baiz170/tsis01-24B030994, https://github.com/baiz170/Practice14, https://github.com/baiz170); no http:// found
+T-16 PASS [AC-11] errors: status=404; h1="Страница не найдена"; home link visible=true
+T-17 PASS [-] security: 4 pages: no inline scripts or handlers, CSP present; app.js uses textContent/setAttribute only
+T-18 PASS [-] browser: 0 console errors, 0 page errors, 0 failed requests over 9 page loads
+T-19 PASS [-] performance: 37.1 KB, hosts: 127.0.0.1:8099
+T-20 FAIL [AC-06] navigation: hrefs: /index.html | /index.html
+T-21 FAIL [AC-06] language: url=/index.html?lang=ru; after reload lang=ru
+T-22 FAIL [AC-09] accessibility: kk: {"vis":"KK","name":"Тілді қазақшаға ауыстыру","lang":"kk"}; kk: {"vis":"RU","name":"Тілді орысшаға ауыстыру","lang":"ru"}; kk: {"vis":"EN","name":"Тілді ағылшыншаға ауыстыру","lang":"en"}; ru: {"vis":"KK","name":"Переключить язык на казахский","lang":"kk"}; ru: {"vis":"RU","name":"Переключить язык на русский","lang":"ru"}; ru: {"vis":"EN","name":"Переключить язык на английский","lang":"en"}; en: {"vis":"KK","name":"Switch language to Kazakh","lang":"kk"}; en: {"vis":"RU","name":"Switch language to Russian","lang":"ru"}; en: {"vis":"EN","name":"Switch language to English","lang":"en"}
+T-23 PASS [AC-07] i18n: static English text equals i18n.en for every data-i18n element on 4 pages
+
+20/23 passed

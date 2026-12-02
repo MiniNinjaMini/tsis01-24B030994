@@ -22,7 +22,12 @@
   }
   function t(lang, key) {
     var d = dict[lang] || {};
-    return Object.prototype.hasOwnProperty.call(d, key) ? d[key] : (dict.en || {})[key];
+    var v = Object.prototype.hasOwnProperty.call(d, key) ? d[key] : (dict.en || {})[key];
+    return typeof v === 'string' ? v : '';
+  }
+
+  function setIfText(el, attr, value) {
+    if (value) { el.setAttribute(attr, value); }
   }
 
   function apply(lang) {
@@ -34,10 +39,8 @@
       el = nodes[i];
       key = el.getAttribute('data-i18n');
       val = t(lang, key);
-      if (typeof val === 'string') {
-        el.textContent = val;
-        if (val === '') { el.hidden = true; } else { el.hidden = false; }
-      }
+      el.textContent = val;
+      el.hidden = val === '';
     }
     nodes = document.querySelectorAll('[data-optional]');
     for (i = 0; i < nodes.length; i++) {
@@ -46,15 +49,16 @@
     }
     nodes = document.querySelectorAll('[data-i18n-alt]');
     for (i = 0; i < nodes.length; i++) {
-      nodes[i].setAttribute('alt', t(lang, nodes[i].getAttribute('data-i18n-alt')));
+      setIfText(nodes[i], 'alt', t(lang, nodes[i].getAttribute('data-i18n-alt')));
     }
     nodes = document.querySelectorAll('[data-i18n-aria-label]');
     for (i = 0; i < nodes.length; i++) {
-      nodes[i].setAttribute('aria-label', t(lang, nodes[i].getAttribute('data-i18n-aria-label')));
+      setIfText(nodes[i], 'aria-label', t(lang, nodes[i].getAttribute('data-i18n-aria-label')));
     }
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) { desc.setAttribute('content', t(lang, 'meta.' + page)); }
-    document.title = t(lang, 'title.' + page);
+    if (desc) { setIfText(desc, 'content', t(lang, 'meta.' + page)); }
+    var title = t(lang, 'title.' + page);
+    if (title) { document.title = title; }
 
     var btns = document.querySelectorAll('.langs button');
     for (i = 0; i < btns.length; i++) {
@@ -64,7 +68,7 @@
     var links = document.querySelectorAll('a[href]');
     for (i = 0; i < links.length; i++) {
       var href = links[i].getAttribute('href');
-      if (/^[a-z0-9_-]+\.html(\?.*)?$/i.test(href)) {
+      if (/^\/?[a-z0-9_-]+\.html(\?.*)?$/i.test(href)) {
         links[i].setAttribute('href', href.replace(/\?.*$/, '') + '?lang=' + lang);
       }
     }
@@ -79,6 +83,13 @@
   function setLang(lang) {
     writeStored(lang);
     apply(lang);
+    if (window.history && window.history.replaceState) {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) { /* address bar left unchanged */ }
+    }
   }
 
   function init() {

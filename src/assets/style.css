@@ -8,7 +8,7 @@
   :root{--bg:#17150f;--bg-alt:#1f1c14;--ink:#efe9db;--muted:#b9b09b;--accent:#e58a68;--accent-ink:#1d1b16;--card:#211e16;--line:#3a352a;--focus:#8ab4ff}
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent);text-underline-offset:3px}
