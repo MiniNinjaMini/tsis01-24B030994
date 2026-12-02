@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant A as app.js
+    participant D as i18n.js (dictionaries)
+    participant S as localStorage
+    V->>B: Open index.html (optional ?lang=)
+    B->>A: DOMContentLoaded
+    A->>S: read "lang" (try/catch)
+    S-->>A: kk | ru | en | blocked
+    A->>D: look up text for chosen language
+    D-->>A: strings
+    A->>B: set html lang, textContent, alt, aria-label, title, meta description
+    V->>B: Click lang-ru button
+    B->>A: click event
+    A->>S: write "lang"=ru (ignored if blocked)
+    A->>B: re-apply strings and add ?lang=ru to internal links
+    V->>B: Click "Learning" link
+    B->>A: new page loads with ?lang=ru
+    A->>B: page opens in Russian

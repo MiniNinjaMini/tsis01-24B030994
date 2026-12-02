@@ -1,0 +1,11 @@
+flowchart LR
+    V((Visitor))
+    O((Owner))
+    V --> U1[Switch language kk / ru / en]
+    V --> U2[Read education, subjects, activities, projects, plans]
+    V --> U3[Open GitHub profile to make contact]
+    V --> U4[Use site on phone or keyboard]
+    O --> U5[Edit text in i18n.js]
+    O --> U6[Upload src/ to htdocs]
+    O --> U7[Run browser tests]
+    U1 -.includes.-> U8[Keep language across pages]

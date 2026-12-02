@@ -1,0 +1,15 @@
+flowchart TD
+    H[Home index.html<br/>intro, education, plans]
+    L[Learning learning.html<br/>subjects, activities, projects]
+    C[Contact contact.html<br/>contact, privacy]
+    N[404.html]
+    H --> L
+    H --> C
+    L --> H
+    L --> C
+    C --> H
+    C --> L
+    H -.->|unknown address| N
+    H --- G1[GitHub profile]
+    L --- G2[Public project repositories]
+    C --- G1

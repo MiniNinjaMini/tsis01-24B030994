@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:8099",
   "browser": "chromium chromium",
-  "run_at": "2026-12-02T18:30:17.011Z",
+  "run_at": "2026-12-02T18:30:51.605Z",
   "results": [
     {
       "test_id": "T-01",
@@ -67,7 +67,7 @@
       "actual": "hidden=true, opened=true, expanded=true, closedAfterEsc=true, expanded=false",
       "result": "PASS",
       "date": "2026-12-02",
-      "evidence": ""
+      "evidence": "docs/evidence/T-menu-open.png"
     },
     {
       "test_id": "T-07",

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" font-family="Arial, sans-serif" font-size="14">
+<title>Desktop wireframe, learning page</title>
+<rect width="900" height="900" fill="#fff"/>
+<rect x="10" y="10" width="880" height="50" fill="#eee" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="32" fill="#222">Header: brand | Home Learning Contact | [KK][RU][EN]</text>
+<rect x="10" y="70" width="880" height="260" fill="#f3d9cf" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="92" fill="#222">SUBJECTS: H1 + lead + grid 3 x 2 cards (6 subjects)</text>
+<rect x="10" y="340" width="880" height="200" fill="#eee" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="362" fill="#222">ACTIVITIES: H2 + lead + cards (team practice, short film)</text>
+<rect x="10" y="550" width="880" height="260" fill="#fff" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="572" fill="#222">PROJECTS: H2 + lead + 3 cards with source links</text>
+<rect x="10" y="820" width="880" height="60" fill="#eee" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="842" fill="#222">Footer</text>
+</svg>

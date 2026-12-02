@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph Browser
+      P1[index.html]:::page
+      P2[learning.html]:::page
+      P3[contact.html]:::page
+      P4[404.html]:::page
+      CSS[style.css]
+      APP[app.js<br/>language switch + menu]
+      I18N[i18n.js<br/>kk / ru / en dictionaries]
+      IMG[monogram.svg<br/>own drawing]
+    end
+    P1 & P2 & P3 & P4 --> CSS
+    P1 & P2 & P3 & P4 --> APP
+    APP -->|reads text| I18N
+    P1 --> IMG
+    APP <-->|language only| LS[(localStorage)]
+    subgraph Hosting[InfinityFree htdocs over HTTPS]
+      HT[.htaccess<br/>404 page, no directory listing]
+    end
+    Browser -. HTTPS .-> Hosting
+    classDef page fill:#fffdf8,stroke:#a63f24

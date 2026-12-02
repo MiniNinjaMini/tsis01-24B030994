@@ -74,11 +74,11 @@ test('AC-05', 'navigation', 'At 375 px: focus menu button, press Enter, then Esc
   await page.keyboard.press('Enter');
   const opened = await vis();
   const exp1 = await page.getAttribute('[data-testid=menu]', 'aria-expanded');
-  await page.screenshot({ path: path.join(EVID, `${PREFIX}-05-menu-open.png`) });
+  await page.screenshot({ path: path.join(EVID, `${PREFIX}-menu-open.png`) });
   await page.keyboard.press('Escape');
   const closed = !(await vis());
   const exp2 = await page.getAttribute('[data-testid=menu]', 'aria-expanded');
-  return { pass: !before && opened && closed && exp1 === 'true' && exp2 === 'false', actual: `hidden=${!before}, opened=${opened}, expanded=${exp1}, closedAfterEsc=${closed}, expanded=${exp2}`, shot: false };
+  return { pass: !before && opened && closed && exp1 === 'true' && exp2 === 'false', actual: `hidden=${!before}, opened=${opened}, expanded=${exp1}, closedAfterEsc=${closed}, expanded=${exp2}`, evidence: `docs/evidence/${PREFIX}-menu-open.png` };
 });
 test('AC-06', 'navigation', 'Choose KK on home, click "Learning" in nav, then "Contact"', 'Language stays kk on both pages', async ({ page }) => {
   await page.goto(`${BASE}/index.html`);
@@ -268,7 +268,7 @@ test('', 'performance', 'Sum transferred bytes of home page with all assets; cou
     const page = await ctx.newPage();
     let r;
     try { r = await t.fn({ browser, page, request: ctx.request }); } catch (e) { r = { pass: false, actual: 'exception: ' + e.message }; }
-    let evidence = '';
+    let evidence = r.evidence || '';
     if (r.shot) { evidence = `docs/evidence/${id}.png`; await page.screenshot({ path: path.join(__dirname, '..', evidence), fullPage: false }); }
     await ctx.close();
     results.push({ test_id: id, ac_id: t.ac, category: t.category, steps: t.steps, expected: t.expected, actual: r.actual, result: r.pass ? 'PASS' : 'FAIL', date: new Date().toISOString().slice(0, 10), evidence });

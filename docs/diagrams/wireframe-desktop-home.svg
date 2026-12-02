@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" width="900" height="820" font-family="Arial, sans-serif" font-size="14">
+<title>Desktop wireframe, home page</title>
+<rect width="900" height="820" fill="#fff"/>
+<rect x="10" y="10" width="880" height="50" fill="#eee" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="32" fill="#222">Header: brand | Home Learning Contact | [KK][RU][EN]</text>
+<rect x="10" y="70" width="880" height="280" fill="#f3d9cf" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="92" fill="#222">INTRO: monogram image (left) + kicker, H1, lead text, [See what I study] [Get in touch]</text>
+<rect x="10" y="360" width="880" height="150" fill="#fff" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="382" fill="#222">EDUCATION: timeline - KBTU (+ optional major, high school)</text>
+<rect x="10" y="520" width="880" height="170" fill="#eee" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="542" fill="#222">PLANS: two bullet points (alt background)</text>
+<rect x="10" y="700" width="880" height="60" fill="#eee" stroke="#555" stroke-width="1.5" rx="4"/>
+<text x="20" y="722" fill="#222">Footer: copyright | Source code link</text>
+</svg>
