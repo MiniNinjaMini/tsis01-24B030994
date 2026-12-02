@@ -1,17 +1,24 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B030994",
+  "full_name": "Baidavletov Sanzhar",
+  "group": "G26",
+  "site_url": "{{SITE_URL}}",
+  "repo_url": "https://github.com/baiz170/tsis01-24B030994",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude Code (Anthropic), model claude-sonnet-5-5",
+  "vibe_project_url": "https://claude.ai/code/session_017hjS9HUV86fWX5oTxQVJbm",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Static HTML text is English; Kazakh and Russian text is applied by JavaScript (needs JavaScript enabled)",
+    "Contact is by public GitHub profile only: no contact form, no email, no phone",
+    "Optional items (major, high school, hobbies, achievements) are shown only if the owner fills them in",
+    "Kazakh text was drafted by an AI assistant and reviewed by a second AI reviewer; native-speaker review is pending",
+    "Automated tests ran in Chromium only",
+    "Manual testing with another person and teacher checkpoints are recorded only if they took place (see docs/04_testing.md and docs/08_checkpoints.md)"
+  ]
 }

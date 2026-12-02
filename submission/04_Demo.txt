@@ -1,4 +1,4 @@
-URL: https://
+URL: {{SITE_URL}}
 Commit: v1.0
-Test credentials: see submission form / not required
-Known limitations:
+Test credentials: not required
+Known limitations: Contact by public GitHub profile only (no form, email or phone); Kazakh text awaiting native-speaker review; optional items (major, high school, hobbies, achievements) appear only when filled in; automated tests ran in Chromium only.
