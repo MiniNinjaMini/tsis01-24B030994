@@ -1,1 +1,40 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch the site language between Kazakh, Russian and English on every main page",high,1
+FR-02,FR,,Home page shows a short introduction and a clear language selector,high,1
+FR-03,FR,,Education section presents KBTU and any optional details the owner chooses to publish,high,1
+FR-04,FR,,Subjects section lists the owner's current subjects with accurate one-line descriptions,high,1
+FR-05,FR,,Activities section shows team and course activities (optional hobbies and achievements stay hidden until filled),medium,1
+FR-06,FR,,"Projects section shows course projects, with links only to public repositories",high,1
+FR-07,FR,,Plans section states the owner's study and skill goals,medium,1
+FR-08,FR,,"Contact section gives a contact method without exposing phone, home address or email, plus a privacy statement",high,1
+FR-09,FR,,"The chosen language is kept when the visitor moves between pages, even if browser storage is blocked",high,2
+FR-10,FR,,On narrow screens the navigation collapses into a menu that works with keyboard and Escape,medium,2
+FR-11,FR,,A friendly 404 page in the chosen language is shown for unknown addresses,low,2
+NFR-01,NFR,,Responsive: no horizontal scrolling from 320 to 1280 px wide (mobile 375 px is the reference),high,1
+NFR-02,NFR,,"Accessibility: alt text on images, one h1 per page, skip link, keyboard operable, text contrast at least 4.5:1 in light and dark",high,1
+NFR-03,NFR,,"Privacy: no private identifiers, home address, phone, grades, documents or private photos; no cookies, analytics or forms",high,1
+NFR-04,NFR,,"Security: HTTPS only, no secrets in the repository, Content-Security-Policy on every page, no inline scripts, no innerHTML",high,1
+NFR-05,NFR,,Performance: the home page with all assets is under 120 KB and loads from one host only,medium,1
+NFR-06,NFR,,Maintainability: content in dictionaries (i18n.js) separate from markup and CSS; no runtime dependencies; README and AGENTS.md describe commands and conventions,medium,1
+NFR-07,NFR,,Usability: language buttons are visible without opening the menu and show the active language,medium,2
+US-01,US,FR-01,As a visitor I want to read the site in Russian,high,1
+US-02,US,FR-01,As a visitor I want to read the site in Kazakh,high,1
+US-03,US,FR-01,As a visitor I want to read the site in English,high,1
+US-04,US,FR-10,As a visitor on a phone I want to use the site without sideways scrolling and open the menu,high,2
+US-05,US,FR-09,As a visitor I want my language kept when I open another page,high,2
+US-06,US,FR-03,"As a visitor I want to find the owner's education, subjects, activities, projects and plans",high,1
+US-07,US,FR-08,As a visitor I want to contact the owner without the site exposing private data,high,1
+US-08,US,NFR-02,As a visitor who uses a keyboard or screen reader I want to use every page,high,2
+US-09,US,FR-02,As a visitor I want page titles and descriptions in my language,medium,2
+US-10,US,NFR-04,"As the owner I want no broken links, missing files or insecure assets",high,2
+AC-01,AC,US-01,"Given the home page, When I select RU, Then the heading is Russian and <html lang> is ru",high,1
+AC-02,AC,US-02,"Given the home page, When I select KK, Then the heading is Kazakh and <html lang> is kk",high,1
+AC-03,AC,US-03,"Given another language is active, When I select EN, Then the heading is English, <html lang> is en and EN is marked pressed",high,1
+AC-04,AC,US-04,"Given a 375 px wide screen (and 320, 768, 1280), When I open any page in any language, Then there is no horizontal scrolling",high,2
+AC-05,AC,US-04,"Given a 375 px wide screen, When I activate the menu button with the keyboard, Then the navigation opens and Escape closes it",medium,2
+AC-06,AC,US-05,"Given I chose a language, When I follow a navigation link, Then the next page opens in the same language, also when localStorage is blocked",high,2
+AC-07,AC,US-06,"Given any language, When I browse the pages, Then the sections intro, education, subjects, activities, projects, plans, contact and privacy exist with text and have the same translated keys",high,1
+AC-08,AC,US-07,"Given the contact page, When I read all pages in all languages, Then no phone, email or address appears and a GitHub profile link is offered",high,1
+AC-09,AC,US-08,"Given any page, When I use keyboard or inspect the markup, Then images have alt text, there is one h1, the skip link is first and text contrast is at least 4.5:1",high,2
+AC-10,AC,US-09,"Given any page and language, When I read the head, Then charset is utf-8, a viewport tag exists and title and description are present and differ per language",medium,2
+AC-11,AC,US-10,"Given the site, When all internal links and assets are requested, Then every one answers 200, no http:// URL is used and unknown addresses show the friendly 404 page",high,2

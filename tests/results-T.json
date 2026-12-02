@@ -1,0 +1,216 @@
+{
+  "base": "http://127.0.0.1:8099",
+  "browser": "chromium chromium",
+  "run_at": "2026-12-02T18:30:17.011Z",
+  "results": [
+    {
+      "test_id": "T-01",
+      "ac_id": "AC-01",
+      "category": "language",
+      "steps": "Open home page, click RU",
+      "expected": "Russian h1 and <html lang=\"ru\">",
+      "actual": "html lang=ru; h1=\"Привет, я Санжар Байдавлетов.\"",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-01.png"
+    },
+    {
+      "test_id": "T-02",
+      "ac_id": "AC-02",
+      "category": "language",
+      "steps": "Open home page, click KK",
+      "expected": "Kazakh h1 and <html lang=\"kk\">",
+      "actual": "html lang=kk; h1=\"Сәлем, мен Санжар Байдавлетовпін.\"",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-02.png"
+    },
+    {
+      "test_id": "T-03",
+      "ac_id": "AC-03",
+      "category": "language",
+      "steps": "Open home page, click RU then EN",
+      "expected": "English h1 and <html lang=\"en\">",
+      "actual": "html lang=en; h1=\"Hi, I'm Sanzhar Baidavletov.\"; aria-pressed(EN)=true",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-03.png"
+    },
+    {
+      "test_id": "T-04",
+      "ac_id": "AC-04",
+      "category": "responsive",
+      "steps": "At 375x800 open all 3 pages in all 3 languages, measure horizontal overflow",
+      "expected": "scrollWidth <= viewport width on all 9 combinations",
+      "actual": "no horizontal overflow on 9/9 page-language combinations",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-04.png"
+    },
+    {
+      "test_id": "T-05",
+      "ac_id": "AC-04",
+      "category": "responsive",
+      "steps": "Repeat the overflow check at 320, 768 and 1280 px (home, 3 languages)",
+      "expected": "No horizontal overflow at any width",
+      "actual": "no overflow at 320, 768, 1280 px",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-06",
+      "ac_id": "AC-05",
+      "category": "navigation",
+      "steps": "At 375 px: focus menu button, press Enter, then Escape",
+      "expected": "Nav hidden -> visible (aria-expanded=true) -> hidden again",
+      "actual": "hidden=true, opened=true, expanded=true, closedAfterEsc=true, expanded=false",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-07",
+      "ac_id": "AC-06",
+      "category": "navigation",
+      "steps": "Choose KK on home, click \"Learning\" in nav, then \"Contact\"",
+      "expected": "Language stays kk on both pages",
+      "actual": "learning: lang=kk, h1=\"Пәндер\"; contact: lang=kk, h1=\"Байланыс\"",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-07.png"
+    },
+    {
+      "test_id": "T-08",
+      "ac_id": "AC-06",
+      "category": "navigation",
+      "steps": "Block localStorage (private-mode simulation), choose RU, navigate to Learning",
+      "expected": "Language still ru (carried by ?lang=), no script error",
+      "actual": "lang=ru; h1=\"Предметы\"; page errors=0",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-09",
+      "ac_id": "AC-07",
+      "category": "content",
+      "steps": "Open the 3 pages in each language and look for the 8 data-section blocks",
+      "expected": "Each of intro, education, subjects, activities, projects, plans, contact, privacy exists and has visible text",
+      "actual": "all 8 sections present with text in kk, ru, en",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-09.png"
+    },
+    {
+      "test_id": "T-10",
+      "ac_id": "AC-07",
+      "category": "i18n",
+      "steps": "Compare dictionary keys and look for untranslated strings",
+      "expected": "Same keys in kk, ru, en; no kk/ru string equal to its English text (except names and \"GitHub\"/product names)",
+      "actual": "80 keys, kk/ru/en identical key sets, no untranslated strings",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-11",
+      "ac_id": "AC-08",
+      "category": "privacy",
+      "steps": "Open every page in every language; search visible text and links for phone, email, street address patterns; open contact page",
+      "expected": "No phone/email/address; contact link is https://github.com/baiz170",
+      "actual": "no private-data patterns on 9 page views; contact link=https://github.com/baiz170",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-11.png"
+    },
+    {
+      "test_id": "T-12",
+      "ac_id": "AC-09",
+      "category": "accessibility",
+      "steps": "Check every page and language: image alt, one h1, skip link is first focusable, lang buttons have accessible names",
+      "expected": "All true",
+      "actual": "9/9 page views: images have alt, exactly one h1, skip link first in tab order, language buttons named",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-12.png"
+    },
+    {
+      "test_id": "T-13",
+      "ac_id": "AC-09",
+      "category": "accessibility",
+      "steps": "Compute colour contrast of body text, lead, card text, button, active language button and footer in light and dark scheme",
+      "expected": "Every pair >= 4.5:1",
+      "actual": "all checked pairs >= 4.5:1 in light and dark (lowest 6.15:1)",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-14",
+      "ac_id": "AC-10",
+      "category": "metadata",
+      "steps": "Read <meta charset>, viewport, <title> and description in each language on each page",
+      "expected": "charset utf-8, viewport present, title and description non-empty and different per language",
+      "actual": "utf-8 charset, viewport, distinct titles and descriptions on 3 pages x 3 languages",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-15",
+      "ac_id": "AC-11",
+      "category": "links",
+      "steps": "Fetch every internal link and asset of the 4 pages; list every URL scheme used",
+      "expected": "All internal targets answer 200; no http:// URL anywhere; external links are https",
+      "actual": "8 internal URLs answered 200; 3 external https links (https://github.com/baiz170/tsis01-24B030994, https://github.com/baiz170/Practice14, https://github.com/baiz170); no http:// found",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-16",
+      "ac_id": "AC-11",
+      "category": "errors",
+      "steps": "Open /no-such-page.html; open /404.html directly in RU",
+      "expected": "Server shows the friendly 404 page (not a blank error); 404 page has a link home",
+      "actual": "status=404; h1=\"Страница не найдена\"; home link visible=true",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": "docs/evidence/T-16.png"
+    },
+    {
+      "test_id": "T-17",
+      "ac_id": "",
+      "category": "security",
+      "steps": "Inspect source for inline scripts, innerHTML, eval, CSP meta, third-party hosts",
+      "expected": "No inline script, no innerHTML/eval/document.write, CSP meta on every page, no third-party hosts loaded",
+      "actual": "4 pages: no inline scripts or handlers, CSP present; app.js uses textContent/setAttribute only",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-18",
+      "ac_id": "",
+      "category": "browser",
+      "steps": "Load every page in each language and collect console errors, page errors and failed requests",
+      "expected": "Zero errors",
+      "actual": "0 console errors, 0 page errors, 0 failed requests over 9 page loads",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    },
+    {
+      "test_id": "T-19",
+      "ac_id": "",
+      "category": "performance",
+      "steps": "Sum transferred bytes of home page with all assets; count requests",
+      "expected": "Under 120 KB and no third-party requests",
+      "actual": "37.1 KB, hosts: 127.0.0.1:8099",
+      "result": "PASS",
+      "date": "2026-12-02",
+      "evidence": ""
+    }
+  ]
+}

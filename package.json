@@ -1,0 +1,15 @@
+{
+  "name": "tsis01-24b030994",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TSIS #01 personal website (static HTML/CSS/JS in src/). No runtime dependencies.",
+  "scripts": {
+    "serve": "node tools/serve.cjs",
+    "test": "node tests/site.test.cjs",
+    "test:deployed": "node tests/site.test.cjs --url",
+    "check:content": "node tools/check-content.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
