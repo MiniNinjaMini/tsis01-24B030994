@@ -1,0 +1,7 @@
+{
+  "T-13": "First run of the extended suite showed a false FAIL (colour read mid-transition, ratio 1.00). Test defect, not a site defect: contexts now use reducedMotion=reduce. Re-run: PASS.",
+  "T-16": "After the language-link fix the 404 'Home' href ends with ?lang=..., so the old selector a[href$=index.html] failed; selector changed to href*=. Re-run: PASS.",
+  "T-20": "First run FAIL (404 page links had no ?lang): fixed in commit 308abcb (app.js link regex accepts a leading slash). Re-run: PASS. Log: docs/evidence/review_verification_before_fix.txt",
+  "T-21": "First run FAIL (address bar kept lang=ru after choosing KK): fixed in commit 308abcb (history.replaceState in setLang). Re-run: PASS.",
+  "T-22": "First run FAIL (aria-label did not contain the visible 'KK/RU/EN' and buttons had a conflicting lang attribute): fixed in commit 308abcb. Re-run: PASS."
+}

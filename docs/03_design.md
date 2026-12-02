@@ -1,18 +1,107 @@
 # Design
 
 ## Sitemap and wireframes
+Sitemap source: `diagrams/sitemap.mmd` (image `diagrams/sitemap.png`).
+
+```mermaid
+flowchart TD
+    H[Home index.html<br/>intro, education, plans]
+    L[Learning learning.html<br/>subjects, activities, projects]
+    C[Contact contact.html<br/>contact, privacy]
+    N[404.html]
+    H --> L
+    H --> C
+    L --> H
+    L --> C
+    C --> H
+    C --> L
+    H -.->|unknown address| N
+    H --- G1[GitHub profile]
+    L --- G2[Public project repositories]
+    C --- G1
+```
+
+Wireframes (editable SVG): `diagrams/wireframe-desktop-home.svg`, `wireframe-desktop-learning.svg`, `wireframe-mobile-home.svg`, `wireframe-mobile-learning.svg` (375 px reference width). The Contact page uses the same two-block layout as Home.
 
 ## UML diagrams
+- Use-case diagram: `diagrams/usecase.mmd`
+- Sequence diagram (language switching): `diagrams/sequence-language-switch.mmd`
+- Component diagram: `diagrams/components.mmd`
+
+```mermaid
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant A as app.js
+    participant D as i18n.js (dictionaries)
+    participant S as localStorage
+    V->>B: Open index.html (optional ?lang=)
+    B->>A: DOMContentLoaded
+    A->>S: read "lang" (try/catch)
+    S-->>A: kk | ru | en | blocked
+    A->>D: look up text for chosen language
+    D-->>A: strings
+    A->>B: set html lang, textContent, alt, aria-label, title, meta description
+    V->>B: Click lang-ru button
+    B->>A: click event
+    A->>S: write "lang"=ru (ignored if blocked)
+    A->>B: re-apply strings and add ?lang=ru to internal links
+    V->>B: Click "Learning" link
+    B->>A: new page loads with ?lang=ru
+    A->>B: page opens in Russian
+```
+
+```mermaid
+flowchart LR
+    subgraph Browser
+      P1[index.html]:::page
+      P2[learning.html]:::page
+      P3[contact.html]:::page
+      P4[404.html]:::page
+      CSS[style.css]
+      APP[app.js<br/>language switch + menu]
+      I18N[i18n.js<br/>kk / ru / en dictionaries]
+      IMG[monogram.svg<br/>own drawing]
+    end
+    P1 & P2 & P3 & P4 --> CSS
+    P1 & P2 & P3 & P4 --> APP
+    APP -->|reads text| I18N
+    P1 --> IMG
+    APP <-->|language only| LS[(localStorage)]
+    subgraph Hosting[InfinityFree htdocs over HTTPS]
+      HT[.htaccess<br/>404 page, no directory listing]
+    end
+    Browser -. HTTPS .-> Hosting
+    classDef page fill:#fffdf8,stroke:#a63f24
+```
 
 ## Architecture and page structure
+Static multi-page site. Each page has the same header (brand, nav, language buttons), a `<main>` with sections marked by `data-section`, and a footer. Presentation is in `style.css`; all text is in `i18n.js`; behaviour is in `app.js`. No build step: `src/` is uploaded as is.
+
+| Page | Sections |
+| --- | --- |
+| `index.html` | intro, education, plans |
+| `learning.html` | subjects, activities, projects |
+| `contact.html` | contact, privacy |
+| `404.html` | friendly error with link home (root-relative paths because Apache serves it from any URL) |
 
 ## Navigation
+Plain links in a `<nav>` (Home, Learning, Contact) with `aria-current="page"` on the current one. On screens up to 720 px the nav is hidden behind a Menu button (`data-testid="menu"`, `aria-expanded`, Escape closes). The language buttons stay visible outside the menu. A skip link jumps to `<main>`.
 
 ## Language switching
+The HTML contains English text as a fallback. `app.js` picks the language from `?lang=` (highest priority), then `localStorage`, then English. On a click it sets `<html lang>`, replaces text from `window.I18N[lang]`, updates `alt`, `aria-label`, the page title and meta description, marks the pressed button, updates the address bar with `history.replaceState`, and adds `?lang=xx` to internal links. Missing keys fall back to English; an empty string hides an optional item.
 
 ## Storage
+Only the language code (`kk`, `ru` or `en`) in `localStorage`, wrapped in try/catch. If storage is blocked the `?lang=` parameter still carries the choice (tests T-08, T-20). No cookies, no server-side data.
 
 ## Design decisions and trade-offs
+| ID | Decision | Alternatives | Trade-off |
+| --- | --- | --- | --- |
+| D1 | One HTML file per page with a JavaScript dictionary for the 3 languages | Separate HTML files per language (`/kk/`, `/ru/`, `/en/`) | + One copy of the markup, no drift between languages, easy to test and edit. - Crawlers and no-JS visitors get English only (title and meta also set by JS); the English text exists twice (HTML fallback and `i18n.en`), so test T-23 checks that they stay equal |
+| D2 | Language kept in `localStorage` **and** `?lang=` on links | Cookie; server-side session; URL only | + No cookies (privacy statement stays true), works with blocked storage. - URLs carry a parameter; links are rewritten by JavaScript |
+| D3 | Plain HTML, CSS and JS, no CSS framework or library | Bootstrap or Tailwind (allowed by the course) | + 37 KB total, no third-party code to license or patch, nothing external under the CSP. - More hand-written CSS to maintain |
+| D4 | Strict CSP as a `<meta>` tag plus small `.htaccess` | Headers only; no CSP | + Blocks inline and third-party scripts even if the host injects them. - Meta CSP cannot set `frame-ancestors`; a host-injected script would be blocked (so deployment must be re-tested) |
+| D5 | Language buttons always visible, nav in a menu on phones | Put everything in the hamburger menu | + The grader and visitors can switch language in one tap. - Slightly crowded header at 320 px (checked: no overflow) |
 
 ## Reused components
-
+None. No framework, icon set, font file, image or library is reused (see `LICENSES.md`). Design ideas (restrained personal-site layout) were taken from the lecture's references without copying code or text.
