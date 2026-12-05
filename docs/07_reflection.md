@@ -1,23 +1,22 @@
 # Reflection (400-600 words)
 
-> DRAFT written by the AI assistant from the real project record. The owner must read it, change it into his own words, and add the launch paragraph after deployment. Anything the owner did not do must be deleted.
-
 ## From first prompt to launch
-I started from the course template and the submission guide and asked Claude Code to build a personal website that works in Kazakh, Russian and English. I wrote down requirements first (`01_requirements.md`), then chose the simplest stack that could meet them: plain HTML, CSS and one small JavaScript file, because the site has no forms and no private data, so a framework would only add risk. The agent generated the site in one pass, I ran it locally and then tried to break it. A browser test suite (23 tests) checks the language switch, the 375 px layout, links, contrast, privacy rules and the console. I also asked a second AI agent, in read-only mode, to review the code and a third pass to review the Kazakh text. The launch to InfinityFree is **not done yet**: [owner: add what happened here, with the date and the real URL].
+My first prompt to Claude Code was short: give me instructions and do everything that does not depend on me. In the first session (2 December) the agent wrote the requirements and design documents, then a first version of the site in plain HTML, CSS and one JavaScript file with a Kazakh, Russian and English dictionary, and a browser test suite. That version was honest but empty: my major, school, hobbies and achievements were hidden placeholders, the links pointed to a GitHub account that is not mine, and one course name was guessed wrongly.
+
+In the second session (5 December) I gave the real facts. I added my programme (Computer Technology and Software, 3rd year), my school, the subjects from my official curriculum, my olympiad results, my work as an olympiad tutor and my public contacts. The olympiad block is based on my diplomas and the official IZhO results; I did not publish the diplomas themselves. I also changed the look three times. The first warm design felt like a template, so I asked for a dark developer style, then for less text and more visual anchors, and finally I compared the amount and format of content with a classmate's site and moved to a slogan, medal cards and one featured project. I uploaded the site to InfinityFree myself on 5 December 2026: https://minininja.infinityfree.me
 
 ## What I verified
-- All 23 automated tests pass in Chromium on a local server.
-- I checked that the tests can fail: six deliberate breakages were tried and five were caught immediately. The sixth (a missing image description) was missed, so I improved the test until it was caught.
-- Three claims from the code reviewer were true and each was reproduced with a failing test before I fixed it: the 404 page lost the language, choosing a language did not update the address, and the language buttons had a name that did not match their visible label.
-- Some advice I rejected on purpose, for example adding a blind http-to-https redirect that I could not test on the host.
-- A scan of all files and commits found no passwords, tokens or personal contact data.
-- [owner: add manual testing with another person, if it happened.]
+- The automated browser suite (23 checks: language switching, 375 px layout, links, contrast, privacy rules, console errors, 404 page) passes locally and on the live HTTPS site.
+- The tests can fail: in the first session six deliberate breakages were tried and the one that was missed led to a better test.
+- Three findings of the AI code reviewer were reproduced with failing tests before they were fixed.
+- On the live site the custom 404 page works, our security headers are sent and the host injects nothing. The first live check found that `http://` was not redirected to HTTPS; I added a redirect and checked that it returns 301 without a loop. A failing test turned out to be caused by the host's anti-bot page, not by the site, and I recorded that instead of hiding it.
+- I checked every published fact myself, and I asked for students in my lesson photos to be blurred because I have no consent to show them.
 
 ## Remaining limitations
-The text of the pages is English in the raw HTML and is translated by JavaScript, so a visitor without JavaScript sees English and a message. The Kazakh text was written and reviewed by AI only; a native speaker has not confirmed it. Tests ran in one browser engine. Personal details such as major, school and hobbies are hidden until I supply real information, because the AI must not invent them. Contact is only through my public GitHub profile. Hosting behaviour (headers, redirects, the custom 404 page) is unverified until the site is online. Teacher checkpoints are recorded only if they actually took place.
+The Kazakh text was written and reviewed by AI only; I decided not to wait for a native speaker. Without JavaScript the pages show English. Teacher checkpoints did not take place. The free host shows an anti-bot page to non-browser clients and caches files for 30 days. The repository history contains a corrected author identity, which I explain in the README.
 
 ## Next improvement
-First, publish and run the same test suite against the real address. Second, have a Kazakh speaker correct the text. Third, add a short, real description of one project I have actually built, with a screenshot, since the page currently describes my learning rather than finished work. Finally, I would test in Firefox and Safari and on a real phone.
+I would add one real project of my own with a screenshot and a link, because the site shows my learning and olympiad background better than finished software. I am interested in game development and cybersecurity but have no experience yet, so that is where my next projects should come from.
 
 ## What I learned about working with AI
-The most useful habit was not trusting a fluent answer: both the generated code and the reviewer's report contained confident statements, and only running a test showed which were true. The agent was fast at producing structure and documents, but it cannot give me facts about myself, take a hosting account, or attend a meeting, so those parts are mine.
+The agent is fast at structure, code and documents, but it cannot know facts about me, and its first guesses were wrong in small ways that would look like false claims. Running tests, looking at the live site and checking every sentence was what turned generated output into something I can defend.

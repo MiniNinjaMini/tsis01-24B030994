@@ -135,9 +135,10 @@ main{counter-reset:sec}
 
 /* compact subjects */
 .cards.compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-.cards.compact .card{display:flex;align-items:center;gap:16px;padding:16px 18px}
-.cards.compact .card::before{margin:0;flex:none;width:48px;height:48px;font-size:1.05rem}
-.cards.compact h3{margin:0;font-size:1rem;overflow-wrap:normal;hyphens:auto}
+.cards.compact .card{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto 1fr;column-gap:16px;align-items:start;padding:18px}
+.cards.compact .card::before{margin:0;width:48px;height:48px;font-size:1.05rem;grid-row:1/span 2}
+.cards.compact h3{margin:2px 0 4px;font-size:1rem;overflow-wrap:normal;hyphens:auto}
+.cards.compact .card p{margin:0;font-size:.88rem;line-height:1.5}
 
 /* completed courses */
 .done{margin-top:56px;padding-top:32px;border-top:1px dashed var(--line)}

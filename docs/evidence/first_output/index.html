@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Sanzhar Baidavletov | Personal website</title>
+<meta name="description" content="Personal website of Sanzhar Baidavletov, a student at Kazakh-British Technical University (KBTU), Almaty." data-i18n-content="home">
+<link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/i18n.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" data-i18n="brand">Sanzhar Baidavletov</a>
+    <button class="menu-btn" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav" data-i18n="menu.open">Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Main navigation" data-i18n-aria-label="nav.label">
+      <a href="index.html" data-nav="home" data-i18n="nav.home">Home</a>
+      <a href="learning.html" data-nav="learning" data-i18n="nav.learning">Learning</a>
+      <a href="contact.html" data-nav="contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language" data-i18n-aria-label="lang.label">
+      <button type="button" data-testid="lang-kk" lang="kk" aria-pressed="false" aria-label="Switch language to Kazakh" data-i18n-aria-label="lang.kk">KK</button>
+      <button type="button" data-testid="lang-ru" lang="ru" aria-pressed="false" aria-label="Switch language to Russian" data-i18n-aria-label="lang.ru">RU</button>
+      <button type="button" data-testid="lang-en" lang="en" aria-pressed="false" aria-label="Switch language to English" data-i18n-aria-label="lang.en">EN</button>
+    </div>
+  </div>
+</header>
+<noscript><p class="noscript" data-i18n="noscript">This site needs JavaScript to switch languages. The English text is shown below.</p></noscript>
+<main id="main" tabindex="-1">
+<section class="hero" data-section="intro" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <img class="mono" src="assets/monogram.svg" width="220" height="220" alt="Monogram with the letters S and B, drawn by the site author" data-i18n-alt="hero.img">
+    <div>
+      <p class="kicker" data-i18n="hero.kicker">Student at KBTU, Almaty</p>
+      <h1 id="hero-title" data-i18n="hero.title">Hi, I'm Sanzhar Baidavletov.</h1>
+      <p class="lead" data-i18n="hero.lead">I study at Kazakh-British Technical University (KBTU) in Almaty. This site is my first project for the course AI-Driven Software Engineering. It was built with an AI coding assistant and documented as a traceable engineering process.</p>
+      <p class="cta"><a class="btn" href="learning.html" data-i18n="hero.cta1">See what I study</a> <a class="btn ghost" href="contact.html" data-i18n="hero.cta2">Get in touch</a></p>
+    </div>
+  </div>
+</section>
+<section class="block" data-section="education" aria-labelledby="edu-title">
+  <div class="wrap">
+    <h2 id="edu-title" data-i18n="edu.title">Education</h2>
+    <ol class="timeline">
+      <li><h3 data-i18n="edu.kbtu">Kazakh-British Technical University (KBTU)</h3><p data-i18n="edu.kbtu.desc">Current university, Almaty, Kazakhstan.</p></li>
+      <li data-optional hidden><h3 data-i18n="edu.major"></h3></li>
+      <li data-optional hidden><h3 data-i18n="edu.school"></h3></li>
+    </ol>
+  </div>
+</section>
+<section class="block alt" data-section="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <h2 id="plans-title" data-i18n="plans.title">Plans</h2>
+    <ul class="plain">
+      <li data-i18n="plans.p1">Keep building software engineering skills at KBTU: requirements, design, testing and teamwork with Git.</li>
+      <li data-i18n="plans.p2">Learn to use AI coding assistants responsibly: give them clear context, verify their output and keep the human in charge.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p data-i18n="footer.text">© 2026 Sanzhar Baidavletov. Built with an AI coding assistant.</p>
+    <p><a href="https://github.com/baiz170/tsis01-24B030994" rel="noopener" data-i18n="footer.src">Source code</a></p>
+  </div>
+</footer>
+</body>
+</html>

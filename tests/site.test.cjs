@@ -4,7 +4,10 @@
 // Writes tests/results.json and screenshots to docs/evidence/.
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
+// Browser engine: BROWSER=chromium (default) | firefox | webkit
+const ENGINE = { chromium, firefox, webkit }[process.env.BROWSER || 'chromium'];
+if (!ENGINE) throw new Error('BROWSER must be chromium, firefox or webkit');
 
 const args = process.argv.slice(2);
 const argVal = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
@@ -307,7 +310,8 @@ test('AC-07', 'i18n', 'Compare the static English text inside the HTML files wit
 });
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await ENGINE.launch();
+  const browserVersion = ENGINE.name() + ' ' + browser.version();
   const results = [];
   const counters = {};
   for (const t of tests) {
@@ -324,7 +328,7 @@ test('AC-07', 'i18n', 'Compare the static English text inside the HTML files wit
     console.log(`${id} ${r.pass ? 'PASS' : 'FAIL'} [${t.ac || '-'}] ${t.category}: ${r.actual}`);
   }
   await browser.close();
-  fs.writeFileSync(path.join(__dirname, `results-${PREFIX}.json`), JSON.stringify({ base: BASE, browser: 'chromium ' + chromium.name(), run_at: new Date().toISOString(), results }, null, 2));
+  fs.writeFileSync(path.join(__dirname, `results-${PREFIX}.json`), JSON.stringify({ base: BASE, browser: browserVersion, run_at: new Date().toISOString(), results }, null, 2));
   const failed = results.filter((x) => x.result === 'FAIL').length;
   console.log(`\n${results.length - failed}/${results.length} passed`);
   process.exit(failed ? 1 : 0);

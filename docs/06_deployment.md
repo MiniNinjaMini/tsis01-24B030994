@@ -32,7 +32,7 @@
 | Host-injected scripts, ads, banners | None. The page loads only `assets/i18n.js` and `assets/app.js`; `<body>` contains only our elements. 0 console errors, 0 failed requests (D-18) |
 | Mixed content | None: no `http://` URL on any page (D-15) |
 | `http://` → `https://` | **First check: no redirect** (`http://minininja.infinityfree.me/` answered 200 over plain HTTP). Fixed by a `mod_rewrite` rule in `src/.htaccess` (checks both `%{HTTPS}` and `X-Forwarded-Proto` to avoid a loop behind the host's proxy). Result after re-upload: see the line below |
-| `http://` after the fix | NOT YET RE-CHECKED (waiting for the owner to upload the new `.htaccess`) |
+| `http://` after the fix | **301** redirect to `https://` (observed 2026-12-05 after the owner re-uploaded `.htaccess`: `http://minininja.infinityfree.me/?i=1` → 301 → `https://minininja.infinityfree.me/?i=1` → 200) |
 
 ### Host behaviour that affected testing
 - **Anti-bot challenge.** On the first visit from a new browser InfinityFree returns its own JavaScript page with status 200, sets a cookie and reloads the same URL with `?i=1`; only that second response is ours. `curl` gets an empty reply because it cannot run the script. Test T-16/D-16 first failed for this reason (status 200 on the challenge page instead of 404); the test now reads the status of the last document response for the URL. The real 404 was confirmed in a second request.
