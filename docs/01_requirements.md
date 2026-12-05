@@ -40,7 +40,7 @@ No login or admin area, no contact form, no comments, no analytics or cookies, n
 ## Backlog and iterations
 | Iteration | Items | Status |
 | --- | --- | --- |
-| 1 | FR-01..FR-08, NFR-01..NFR-06, US-01..US-03, US-06, US-07 (language switching, content sections, contact, privacy, responsive, a11y basics) | Done: code at commit `5e3ab3f`, tests T-01..T-19 pass |
+| 1 | FR-01..FR-08, NFR-01..NFR-06, US-01..US-03, US-06, US-07 (language switching, content sections, contact, privacy, responsive, a11y basics) | Done: code at commit `c18987c`, tests T-01..T-19 pass |
 | 2 | FR-09..FR-11, NFR-07, US-04, US-05, US-08..US-10 (language persistence, mobile menu, 404, accessibility depth, metadata, links/HTTPS) | Done locally; deployed-site checks pending |
 | Next | Optional items filled on 2026-12-05 (major and year, school, hobbies, achievements, jury roles, tutoring, interests); native Kazakh review not done (accepted risk, RK-03); deploy and run `npm run test:deployed` | Partly done |
 

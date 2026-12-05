@@ -106,7 +106,7 @@ See `docs/05_ai_review.md` R-10..R-12, R-17.
 The reviewer is itself an AI and unsure about suffixes; a native speaker is still required.
 
 ## Changes made
-Commit `308abcb`, `src/assets/i18n.js`.
+Commit `9497b7f`, `src/assets/i18n.js`.
 
 ## Verification sources
 None beyond AI. Native-speaker check pending.

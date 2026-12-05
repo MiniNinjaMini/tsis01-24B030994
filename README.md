@@ -8,6 +8,7 @@ Baidavletov Sanzhar, ID 24B030994, group G26. Course: AI-Driven Software Enginee
 - Repository: https://github.com/MiniNinjaMini/Software-Engineering
 - Release tag: `v1.0`
 - Vibe-coding tool: Claude Code (Anthropic), model claude-sonnet-5-5
+- Note: on 2026-12-05 the commit author of the first ten commits was corrected from a wrong GitHub identity (`baiz170`, not the owner) to the owner's account; file contents did not change, commit hashes did (references in `docs/` and `ai/` were updated).
 
 ## Scope
 A small personal website in **Kazakh, Russian and English** with three pages (Home, Learning, Contact) and a 404 page. It presents education, current subjects, activities, projects, plans, a contact method and a privacy statement. It has no login, no forms, no cookies and no analytics. Out of scope: user accounts, a CMS, a database, a contact form.

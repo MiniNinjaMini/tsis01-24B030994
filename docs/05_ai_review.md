@@ -8,9 +8,9 @@ Findings F-xx come from the code reviewer, items "kk-n" from the Kazakh reviewer
 
 | ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
 | --- | --- | --- | --- | --- |
-| R-01 | F-02: 404 page links lack `?lang=`, language lost with blocked storage | accepted | Reproduced: new test T-20 FAILED on the old code | commit 308abcb, `src/assets/app.js`, T-20 |
-| R-02 | F-03: language click does not update the address bar; reload reverts | accepted | Reproduced: T-21 FAILED (url kept lang=ru, reload gave ru after choosing kk) | 308abcb, `app.js` (replaceState), T-21 |
-| R-03 | F-07: accessible name must contain visible label "KK"; `lang` attribute on buttons conflicts with translated label | accepted | Reproduced: T-22 FAILED; WCAG 2.5.3 | 308abcb, 4 HTML files + `i18n.js` (`lang.*`), T-22 |
+| R-01 | F-02: 404 page links lack `?lang=`, language lost with blocked storage | accepted | Reproduced: new test T-20 FAILED on the old code | commit 9497b7f, `src/assets/app.js`, T-20 |
+| R-02 | F-03: language click does not update the address bar; reload reverts | accepted | Reproduced: T-21 FAILED (url kept lang=ru, reload gave ru after choosing kk) | 9497b7f, `app.js` (replaceState), T-21 |
+| R-03 | F-07: accessible name must contain visible label "KK"; `lang` attribute on buttons conflicts with translated label | accepted | Reproduced: T-22 FAILED; WCAG 2.5.3 | 9497b7f, 4 HTML files + `i18n.js` (`lang.*`), T-22 |
 | R-04 | F-13: 404 test must not accept HTTP 200 | accepted | Real weakness in my own test (soft 404 would pass) | `tests/site.test.cjs`, T-16 |
 | R-05 | F-14: add `scroll-padding-top` for the sticky header | accepted | Cheap, avoids focus hidden under the header; not covered by a test | `src/assets/style.css` |
 | R-06 | F-11: missing key would show the text "undefined" in alt/title | accepted | Latent bug confirmed by reading `app.js`; `t()` now returns an empty string and attributes are only set when text exists | `src/assets/app.js` |

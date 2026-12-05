@@ -12,7 +12,7 @@ The agent built the trilingual site from the template.
 (Agent-internal implementation step following exchange 01; no separate user prompt.)
 
 ## Complete response
-Result of the step is commit `5e3ab3f`:
+Result of the step is commit `c18987c`:
 ```
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_017hjS9HUV86fWX5oTxQVJbm
@@ -29,7 +29,7 @@ Claude-Session: https://claude.ai/code/session_017hjS9HUV86fWX5oTxQVJbm
  src/learning.html       | 114 ++++++++++++++++++++++
  9 files changed, 754 insertions(+)
 ```
-The full file contents are in the repository history (`git show 5e3ab3f`).
+The full file contents are in the repository history (`git show c18987c`).
 
 ## Output used
 All of it: `src/index.html`, `learning.html`, `contact.html`, `404.html`, `assets/i18n.js` (kk/ru/en), `app.js`, `style.css`, `monogram.svg` (drawn for this site), `.htaccess`.

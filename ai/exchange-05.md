@@ -144,9 +144,9 @@ Findings F-02, F-03, F-07, F-13, F-14, F-11, F-04, F-06 and part of the Kazakh r
 The reviewers did not run a browser, so each claim needed a test. Three claims were true (tests T-20, T-21, T-22 failed on the old code: `docs/evidence/review_verification_before_fix.txt`). Some advice was rejected (student ID in the repo name, .htaccess redirect, static multilingual HTML).
 
 ## Changes made
-Commit `308abcb`.
+Commit `9497b7f`.
 
 ## Verification sources
-`docs/evidence/review_verification_before_fix.txt`, commit `308abcb`, final test run.
+`docs/evidence/review_verification_before_fix.txt`, commit `9497b7f`, final test run.
 
 Note: these are working sessions of Claude Code, an agent that writes files and runs commands itself. The full chat transcript is not stored in the repository; where the complete text is not reproduced below, the section says so and points to the real artefact (commit, log or raw file).

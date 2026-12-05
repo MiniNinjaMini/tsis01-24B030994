@@ -12,7 +12,7 @@ Applying the verified review findings and tidying code.
 (Agent-internal step following exchange 05.)
 
 ## Complete response
-The change is commit `308abcb`:
+The change is commit `9497b7f`:
 ```
  docs/evidence/T-16.png                           | Bin 62540 -> 62551 bytes
  docs/evidence/T-menu-open.png                    | Bin 63857 -> 70721 bytes
@@ -29,7 +29,7 @@ The change is commit `308abcb`:
  tests/site.test.cjs                              |  47 +++++++++++++++++++--
  21 files changed, 175 insertions(+), 50 deletions(-)
 ```
-Full diff: `git show 308abcb`.
+Full diff: `git show 9497b7f`.
 
 ## Output used
 All of the diff: link regex accepts a leading slash; `history.replaceState` in `setLang`; accessible names of language buttons; `t()` returns an empty string for missing keys; `scroll-padding-top`; Kazakh wording changes.
