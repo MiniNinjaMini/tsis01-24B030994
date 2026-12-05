@@ -1,9 +1,9 @@
 # Deployment and launch
 
-**Status on 2026-12-02: NOT DEPLOYED.** Creating the InfinityFree account, the subdomain and the upload must be done by the owner (sign-up, email confirmation and captcha cannot be done by the AI assistant). Nothing below is claimed as done until the owner fills it in.
+**Status on 2026-12-05: DEPLOYED** at https://minininja.infinityfree.me. The owner created the InfinityFree account and the subdomain (sign-up, e-mail confirmation and captcha were done by the owner) and uploaded the files with the InfinityFree File Manager. All checks below were run by the AI assistant (Claude Code) against the live site on 2026-12-05 and are recorded as observed.
 
 ## Hosting platforms (all must use HTTPS)
-- Hosting: InfinityFree (free plan), subdomain `*.freedev.app` (planned: `24b030994.freedev.app`, to be confirmed).
+- Hosting: InfinityFree (free plan), free subdomain `minininja.infinityfree.me`. Nothing was bought.
 - Source: GitHub public repository `MiniNinjaMini/Software-Engineering`.
 - No other service, CDN or font host is used.
 
@@ -11,24 +11,46 @@
 {{SITE_URL}}
 
 ## Release tag
-`v1.0` (create after the last commit: `git tag v1.0 && git push origin v1.0`; the 40-character SHA from `git rev-parse v1.0` goes into the MS Form).
+`v1.0` (the 40-character SHA from `git rev-parse v1.0` goes into the MS Form).
 
 ## Launch date
 {{LAUNCH_DATE}}
 
-## Screenshots
-After deployment run `npm run test:deployed -- https://YOUR-SUBDOMAIN.freedev.app` (creates `D-xx.png` in `docs/evidence/` and `tests/results-D.json`), then `node tools/results-to-csv.cjs`. Add browser screenshots of the three languages on a laptop and on a phone here.
+## Steps that were done (InfinityFree)
+1. The owner created a free hosting account and the subdomain `minininja.infinityfree.me` (created 2026-12-05, directory `htdocs`).
+2. The owner opened File Manager > `htdocs`, removed the placeholder page and uploaded the contents of `src/` (`index.html`, `learning.html`, `contact.html`, `404.html`, `.htaccess`, `assets/`). File sizes in the File Manager matched the local files.
+3. The site answers on https:// with a valid certificate for `*.infinityfree.me` (no browser warning in Chromium).
+4. Deployed test suite: `npm run test:deployed -- https://minininja.infinityfree.me`.
 
-## Steps (InfinityFree)
-1. Create a hosting account and a free subdomain; do not buy anything. Wait until the account is active.
-2. Open File Manager > `htdocs` and upload the **contents** of `src/` (`index.html`, `learning.html`, `contact.html`, `404.html`, `.htaccess`, `assets/`). Remove the default `index2.html`/placeholder files if the host created them.
-3. Make sure an SSL certificate is active for the subdomain and open the **https://** address.
-4. Run the deployed test suite and fix anything that fails.
-5. Test by hand on a phone in `kk`, `ru`, `en` (Kazakh letters ә ғ қ ң ө ұ ү һ і must display correctly).
-6. Fill in the URL and launch date: `node tools/set-site-url.cjs https://YOUR-SUBDOMAIN.freedev.app 2026-12-0X`, rebuild the PDFs, commit, tag `v1.0`, push.
+## Checks on hosted site (observed 2026-12-05)
+| Check | Result |
+| --- | --- |
+| `GET /` | 200 (after the host's anti-bot reload, see below) |
+| `GET /learning.html`, `/contact.html`, `/assets/i18n.js` | 200 |
+| `GET /nope.html` | **404** with the site's own "Page not found" page (`ErrorDocument` works) |
+| Response headers on `/index.html` | `server: openresty`; `content-type: text/html; charset=UTF-8`; `x-content-type-options: nosniff`; `referrer-policy: strict-origin-when-cross-origin`; `x-frame-options: DENY` (all three from our `.htaccess`); `cache-control: max-age=2592000, public` (set by the host); no `strict-transport-security` |
+| Host-injected scripts, ads, banners | None. The page loads only `assets/i18n.js` and `assets/app.js`; `<body>` contains only our elements. 0 console errors, 0 failed requests (D-18) |
+| Mixed content | None: no `http://` URL on any page (D-15) |
+| `http://` → `https://` | **First check: no redirect** (`http://minininja.infinityfree.me/` answered 200 over plain HTTP). Fixed by a `mod_rewrite` rule in `src/.htaccess` (checks both `%{HTTPS}` and `X-Forwarded-Proto` to avoid a loop behind the host's proxy). Result after re-upload: see the line below |
+| `http://` after the fix | NOT YET RE-CHECKED (waiting for the owner to upload the new `.htaccess`) |
 
-## Checks on hosted site
-Not yet run. To record here: HTTP status of `/`, `/learning.html`, `/contact.html`, `/nope.html` (expect 404 with the friendly page); `curl -sI http://SITE/` (does it redirect to https?); response headers (`x-content-type-options`, `x-frame-options`, `referrer-policy`); whether the host injects any script, ad, banner or cookie (this would conflict with the CSP and with the privacy statement); mixed content in the browser console.
+### Host behaviour that affected testing
+- **Anti-bot challenge.** On the first visit from a new browser InfinityFree returns its own JavaScript page with status 200, sets a cookie and reloads the same URL with `?i=1`; only that second response is ours. `curl` gets an empty reply because it cannot run the script. Test T-16/D-16 first failed for this reason (status 200 on the challenge page instead of 404); the test now reads the status of the last document response for the URL. The real 404 was confirmed in a second request.
+- **Caching.** The host sends `cache-control: max-age=2592000` (30 days). After uploading a new version, visitors may need a hard reload to see it.
+
+## Automated tests on the deployed site
+`tests/results-D.json`: **23/23 PASS** (Chromium, 2026-12-05) after the D-16 test fix described above. First run: 22/23 (D-16 failed because of the anti-bot page). Evidence: `docs/evidence/D-*.png`.
+
+## Screenshots (deployed site, 2026-12-05)
+| Language | Laptop (1366×800) | Phone (375×812) |
+| --- | --- | --- |
+| kk | `evidence/deploy-laptop-kk.png` | `evidence/deploy-phone-kk.png` |
+| ru | `evidence/deploy-laptop-ru.png` | `evidence/deploy-phone-ru.png` |
+| en | `evidence/deploy-laptop-en.png` | `evidence/deploy-phone-en.png` |
+
+The screenshots were taken with Playwright (Chromium) at these viewport sizes, not on a physical phone. Manual testing on a real device is recorded in `04_testing.md` only if it took place.
 
 ## Hosting limitations
-Unverified expectations, from general knowledge of free hosting, to be confirmed or deleted after deployment: an anti-bot JavaScript challenge may appear for non-browser clients (automated checks use a real browser); `.htaccess` header directives may be ignored; `ErrorDocument 404 /404.html` needs the site at the web root; free accounts can be suspended by the host.
+- Free accounts can be suspended by the host; there is no uptime guarantee.
+- The anti-bot page means non-browser clients (curl, some link checkers, search crawlers without JavaScript) may not see the site.
+- No HSTS header (the free plan's proxy did not add one; not added by us to avoid locking the subdomain to HTTPS rules we cannot control).

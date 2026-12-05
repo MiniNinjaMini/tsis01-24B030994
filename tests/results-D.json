@@ -1,0 +1,260 @@
+{
+  "base": "https://minininja.infinityfree.me",
+  "browser": "chromium chromium",
+  "run_at": "2026-12-05T10:01:34.658Z",
+  "results": [
+    {
+      "test_id": "D-01",
+      "ac_id": "AC-01",
+      "category": "language",
+      "steps": "Open home page, click RU",
+      "expected": "Russian h1 and <html lang=\"ru\">",
+      "actual": "html lang=ru; h1=\"От олимпиадных задач к инженерным.\"",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-01.png"
+    },
+    {
+      "test_id": "D-02",
+      "ac_id": "AC-02",
+      "category": "language",
+      "steps": "Open home page, click KK",
+      "expected": "Kazakh h1 and <html lang=\"kk\">",
+      "actual": "html lang=kk; h1=\"Олимпиадалық есептерден инженерлік есептерге.\"",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-02.png"
+    },
+    {
+      "test_id": "D-03",
+      "ac_id": "AC-03",
+      "category": "language",
+      "steps": "Open home page, click RU then EN",
+      "expected": "English h1 and <html lang=\"en\">",
+      "actual": "html lang=en; h1=\"From olympiad problems to engineering ones.\"; aria-pressed(EN)=true",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-03.png"
+    },
+    {
+      "test_id": "D-04",
+      "ac_id": "AC-04",
+      "category": "responsive",
+      "steps": "At 375x800 open all 3 pages in all 3 languages, measure horizontal overflow",
+      "expected": "scrollWidth <= viewport width on all 9 combinations",
+      "actual": "no horizontal overflow on 9/9 page-language combinations",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-04.png"
+    },
+    {
+      "test_id": "D-05",
+      "ac_id": "AC-04",
+      "category": "responsive",
+      "steps": "Repeat the overflow check at 320, 768 and 1280 px (home, 3 languages)",
+      "expected": "No horizontal overflow at any width",
+      "actual": "no overflow at 320, 768, 1280 px",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-06",
+      "ac_id": "AC-05",
+      "category": "navigation",
+      "steps": "At 375 px: focus menu button, press Enter, then Escape",
+      "expected": "Nav hidden -> visible (aria-expanded=true) -> hidden again",
+      "actual": "hidden=true, opened=true, expanded=true, closedAfterEsc=true, expanded=false",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-menu-open.png"
+    },
+    {
+      "test_id": "D-07",
+      "ac_id": "AC-06",
+      "category": "navigation",
+      "steps": "Choose KK on home, click \"Learning\" in nav, then \"Contact\"",
+      "expected": "Language stays kk on both pages",
+      "actual": "learning: lang=kk, h1=\"Пәндер\"; contact: lang=kk, h1=\"Байланыс\"",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-07.png"
+    },
+    {
+      "test_id": "D-08",
+      "ac_id": "AC-06",
+      "category": "navigation",
+      "steps": "Block localStorage (private-mode simulation), choose RU, navigate to Learning",
+      "expected": "Language still ru (carried by ?lang=), no script error",
+      "actual": "lang=ru; h1=\"Предметы\"; page errors=0",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-09",
+      "ac_id": "AC-07",
+      "category": "content",
+      "steps": "Open the 3 pages in each language and look for the 8 data-section blocks",
+      "expected": "Each of intro, education, subjects, activities, projects, plans, contact, privacy exists and has visible text",
+      "actual": "all 8 sections present with text in kk, ru, en",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-09.png"
+    },
+    {
+      "test_id": "D-10",
+      "ac_id": "AC-07",
+      "category": "i18n",
+      "steps": "Compare dictionary keys and look for untranslated strings",
+      "expected": "Same keys in kk, ru, en; no kk/ru string equal to its English text (except names and \"GitHub\"/product names)",
+      "actual": "126 keys, kk/ru/en identical key sets, no untranslated strings",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-11",
+      "ac_id": "AC-08",
+      "category": "privacy",
+      "steps": "Open every page in every language; search visible text and links for phone, email, street address patterns; open contact page",
+      "expected": "No phone or address; the only email is the owner's public one, only on the contact page; contact link is https://github.com/MiniNinjaMini",
+      "actual": "no phone/address patterns and no other emails on 9 page views; contact link=https://github.com/MiniNinjaMini; email link=mailto:taco.2006@mail.ru",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-11.png"
+    },
+    {
+      "test_id": "D-12",
+      "ac_id": "AC-09",
+      "category": "accessibility",
+      "steps": "Check every page and language: image alt, one h1, skip link is first focusable, lang buttons have accessible names",
+      "expected": "All true",
+      "actual": "9/9 page views: images have alt, exactly one h1, skip link first in tab order, language buttons named",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-12.png"
+    },
+    {
+      "test_id": "D-13",
+      "ac_id": "AC-09",
+      "category": "accessibility",
+      "steps": "Compute colour contrast of body text, lead, card text, button, active language button and footer in light and dark scheme",
+      "expected": "Every pair >= 4.5:1",
+      "actual": "all checked pairs >= 4.5:1 in light and dark (lowest 5.70:1)",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-14",
+      "ac_id": "AC-10",
+      "category": "metadata",
+      "steps": "Read <meta charset>, viewport, <title> and description in each language on each page",
+      "expected": "charset utf-8, viewport present, title and description non-empty and different per language",
+      "actual": "utf-8 charset, viewport, distinct titles and descriptions on 3 pages x 3 languages",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-15",
+      "ac_id": "AC-11",
+      "category": "links",
+      "steps": "Fetch every internal link and asset of the 4 pages; list every URL scheme used",
+      "expected": "All internal targets answer 200; no http:// URL anywhere; external links are https",
+      "actual": "8 internal URLs answered 200; 5 external https links (https://github.com/MiniNinjaMini/Software-Engineering, https://www.instagram.com/p/Chr1YGIMGcb/, https://www.haileybury.kz/en/almaty/news/invitation-to-national-science-battles-2025, https://github.com/MiniNinjaMini, mailto:taco.2006@mail.ru); no http:// found",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-16",
+      "ac_id": "AC-11",
+      "category": "errors",
+      "steps": "Open /no-such-page.html; open /404.html directly in RU",
+      "expected": "Server shows the friendly 404 page (not a blank error); 404 page has a link home",
+      "actual": "status=404; h1=\"Страница не найдена\"; home link visible=true",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": "docs/evidence/D-16.png"
+    },
+    {
+      "test_id": "D-17",
+      "ac_id": "",
+      "category": "security",
+      "steps": "Inspect source for inline scripts, innerHTML, eval, CSP meta, third-party hosts",
+      "expected": "No inline script, no innerHTML/eval/document.write, CSP meta on every page, no third-party hosts loaded",
+      "actual": "4 pages: no inline scripts or handlers, CSP present; app.js uses textContent/setAttribute only",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-18",
+      "ac_id": "",
+      "category": "browser",
+      "steps": "Load every page in each language and collect console errors, page errors and failed requests",
+      "expected": "Zero errors",
+      "actual": "0 console errors, 0 page errors, 0 failed requests over 9 page loads",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-19",
+      "ac_id": "",
+      "category": "performance",
+      "steps": "Sum transferred bytes of home page with all assets; count requests",
+      "expected": "Under 120 KB and no third-party requests",
+      "actual": "76.6 KB, hosts: minininja.infinityfree.me",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-20",
+      "ac_id": "AC-06",
+      "category": "navigation",
+      "steps": "Block localStorage, open the 404 page in RU, read the href of its \"Home\" button and brand link",
+      "expected": "Both links carry ?lang=ru",
+      "actual": "hrefs: /index.html?lang=ru | /index.html?lang=ru",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-21",
+      "ac_id": "AC-06",
+      "category": "language",
+      "steps": "Open index.html?lang=ru, click KK, read the address bar, reload",
+      "expected": "URL shows lang=kk and the page stays Kazakh after reload",
+      "actual": "url=/index.html?lang=kk&i=1; after reload lang=kk",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-22",
+      "ac_id": "AC-09",
+      "category": "accessibility",
+      "steps": "Read the accessible name of each language button in each language",
+      "expected": "Name contains the visible text (KK/RU/EN) and the button has no conflicting lang attribute",
+      "actual": "accessible names contain the visible label in 3 languages; no lang attribute on buttons",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    },
+    {
+      "test_id": "D-23",
+      "ac_id": "AC-07",
+      "category": "i18n",
+      "steps": "Compare the static English text inside the HTML files with the English dictionary",
+      "expected": "Every data-i18n element in the HTML has the same text as i18n.en (no-JS fallback is not stale)",
+      "actual": "static English text equals i18n.en for every data-i18n element on 4 pages",
+      "result": "PASS",
+      "date": "2026-12-05",
+      "evidence": ""
+    }
+  ]
+}

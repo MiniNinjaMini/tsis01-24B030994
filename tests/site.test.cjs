@@ -227,9 +227,13 @@ test('AC-11', 'links', 'Fetch every internal link and asset of the 4 pages; list
   return { pass: bad.length === 0, actual: bad.length ? bad.join('; ') : `${checked.size} internal URLs answered 200; ${ext.size} external https links (${[...ext].join(', ')}); no http:// found`, shot: false };
 });
 test('AC-11', 'errors', 'Open /no-such-page.html; open /404.html directly in RU', 'Server shows the friendly 404 page (not a blank error); 404 page has a link home', async ({ page }) => {
-  const res = await page.goto(`${BASE}/no-such-page.html?lang=ru`);
-  const status = res.status();
+  // InfinityFree answers the first visit with an anti-bot page (200) that reloads the URL with &i=1;
+  // the status that counts is the last document response for this URL.
+  const statuses = [];
+  page.on('response', (r) => { if (r.request().resourceType() === 'document' && r.url().includes('/no-such-page.html')) statuses.push(r.status()); });
+  await page.goto(`${BASE}/no-such-page.html?lang=ru`);
   await page.waitForSelector('html[lang=ru]');
+  const status = statuses[statuses.length - 1];
   const h1 = await page.textContent('h1');
   const home = await page.isVisible('a.btn[href*="index.html"]');
   return { pass: status === 404 && h1 === 'Страница не найдена' && home, actual: `status=${status}; h1="${h1}"; home link visible=${home}`, shot: true };
