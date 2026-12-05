@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:8099",
   "browser": "chromium chromium",
-  "run_at": "2026-12-05T08:31:05.354Z",
+  "run_at": "2026-12-05T08:41:14.957Z",
   "results": [
     {
       "test_id": "T-01",
@@ -141,7 +141,7 @@
       "category": "accessibility",
       "steps": "Compute colour contrast of body text, lead, card text, button, active language button and footer in light and dark scheme",
       "expected": "Every pair >= 4.5:1",
-      "actual": "all checked pairs >= 4.5:1 in light and dark (lowest 6.15:1)",
+      "actual": "all checked pairs >= 4.5:1 in light and dark (lowest 5.70:1)",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
@@ -207,7 +207,7 @@
       "category": "performance",
       "steps": "Sum transferred bytes of home page with all assets; count requests",
       "expected": "Under 120 KB and no third-party requests",
-      "actual": "44.0 KB, hosts: 127.0.0.1:8099",
+      "actual": "46.7 KB, hosts: 127.0.0.1:8099",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
