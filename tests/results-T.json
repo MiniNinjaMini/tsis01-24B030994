@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:8099",
   "browser": "chromium chromium",
-  "run_at": "2026-12-05T10:12:04.417Z",
+  "run_at": "2026-12-05T10:13:17.908Z",
   "results": [
     {
       "test_id": "T-01",
@@ -18,7 +18,7 @@
       "test_id": "T-02",
       "ac_id": "AC-02",
       "category": "language",
-      "steps": "Open home page, click KK",
+      "steps": "Open home page, click KZ (lang-kk)",
       "expected": "Kazakh h1 and <html lang=\"kk\">",
       "actual": "html lang=kk; h1=\"Олимпиадалық есептерден инженерлік есептерге.\"",
       "result": "PASS",
@@ -73,7 +73,7 @@
       "test_id": "T-07",
       "ac_id": "AC-06",
       "category": "navigation",
-      "steps": "Choose KK on home, click \"Learning\" in nav, then \"Contact\"",
+      "steps": "Choose KZ (lang-kk) on home, click \"Learning\" in nav, then \"Contact\"",
       "expected": "Language stays kk on both pages",
       "actual": "learning: lang=kk, h1=\"Пәндер\"; contact: lang=kk, h1=\"Байланыс\"",
       "result": "PASS",
@@ -227,7 +227,7 @@
       "test_id": "T-21",
       "ac_id": "AC-06",
       "category": "language",
-      "steps": "Open index.html?lang=ru, click KK, read the address bar, reload",
+      "steps": "Open index.html?lang=ru, click KZ (lang-kk), read the address bar, reload",
       "expected": "URL shows lang=kk and the page stays Kazakh after reload",
       "actual": "url=/index.html?lang=kk; after reload lang=kk",
       "result": "PASS",

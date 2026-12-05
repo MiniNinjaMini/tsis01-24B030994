@@ -28,7 +28,7 @@ US-08,US,NFR-02,As a visitor who uses a keyboard or screen reader I want to use 
 US-09,US,FR-02,As a visitor I want page titles and descriptions in my language,medium,2
 US-10,US,NFR-04,"As the owner I want no broken links, missing files or insecure assets",high,2
 AC-01,AC,US-01,"Given the home page, When I select RU, Then the heading is Russian and <html lang> is ru",high,1
-AC-02,AC,US-02,"Given the home page, When I select KK, Then the heading is Kazakh and <html lang> is kk",high,1
+AC-02,AC,US-02,"Given the home page, When I select KZ (button lang-kk), Then the heading is Kazakh and <html lang> is kk",high,1
 AC-03,AC,US-03,"Given another language is active, When I select EN, Then the heading is English, <html lang> is en and EN is marked pressed",high,1
 AC-04,AC,US-04,"Given a 375 px wide screen (and 320, 768, 1280), When I open any page in any language, Then there is no horizontal scrolling",high,2
 AC-05,AC,US-04,"Given a 375 px wide screen, When I activate the menu button with the keyboard, Then the navigation opens and Escape closes it",medium,2

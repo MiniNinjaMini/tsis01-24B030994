@@ -38,7 +38,7 @@ test('AC-01', 'language', 'Open home page, click RU', 'Russian h1 and <html lang
   const h1 = await page.textContent('h1');
   return { pass: lang === 'ru' && H1.ru.test(h1), actual: `html lang=${lang}; h1="${h1}"`, shot: true };
 });
-test('AC-02', 'language', 'Open home page, click KK', 'Kazakh h1 and <html lang="kk">', async ({ page }) => {
+test('AC-02', 'language', 'Open home page, click KZ (lang-kk)', 'Kazakh h1 and <html lang="kk">', async ({ page }) => {
   await page.goto(`${BASE}/index.html`);
   await page.click('[data-testid=lang-kk]');
   const lang = await page.getAttribute('html', 'lang');
@@ -81,7 +81,7 @@ test('AC-05', 'navigation', 'At 375 px: focus menu button, press Enter, then Esc
   const exp2 = await page.getAttribute('[data-testid=menu]', 'aria-expanded');
   return { pass: !before && opened && closed && exp1 === 'true' && exp2 === 'false', actual: `hidden=${!before}, opened=${opened}, expanded=${exp1}, closedAfterEsc=${closed}, expanded=${exp2}`, evidence: `docs/evidence/${PREFIX}-menu-open.png` };
 });
-test('AC-06', 'navigation', 'Choose KK on home, click "Learning" in nav, then "Contact"', 'Language stays kk on both pages', async ({ page }) => {
+test('AC-06', 'navigation', 'Choose KZ (lang-kk) on home, click "Learning" in nav, then "Contact"', 'Language stays kk on both pages', async ({ page }) => {
   await page.goto(`${BASE}/index.html`);
   await page.click('[data-testid=lang-kk]');
   await page.click('#site-nav a[data-nav=learning]');
@@ -275,7 +275,7 @@ test('AC-06', 'navigation', 'Block localStorage, open the 404 page in RU, read t
   await ctx.close();
   return { pass: hrefs.length >= 2 && hrefs.every((h) => /lang=ru/.test(h)), actual: `hrefs: ${hrefs.join(' | ')}` };
 });
-test('AC-06', 'language', 'Open index.html?lang=ru, click KK, read the address bar, reload', 'URL shows lang=kk and the page stays Kazakh after reload', async ({ page }) => {
+test('AC-06', 'language', 'Open index.html?lang=ru, click KZ (lang-kk), read the address bar, reload', 'URL shows lang=kk and the page stays Kazakh after reload', async ({ page }) => {
   await page.goto(`${BASE}/index.html?lang=ru`);
   await page.click('[data-testid=lang-kk]');
   const url = page.url();
