@@ -1,7 +1,7 @@
 # Content, privacy and ethics
 
 ## Content inventory (kk, ru, en)
-Every text is in `src/assets/i18n.js` (137 keys, identical in kk, ru, en; test T-10).
+Every text is in `src/assets/i18n.js` (135 keys, identical in kk, ru, en; test T-10).
 
 | Section (`data-section`) | Page | Content | kk | ru | en | Source of the facts |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Every text is in `src/assets/i18n.js` (137 keys, identical in kk, ru, en; test T
 | privacy | Contact | What the site stores and publishes | yes | yes | yes | This document |
 | (all) | all | Navigation labels, buttons, skip link, `alt` text, `aria-label`, page titles, meta descriptions, 404 text | yes | yes | yes | Authored with AI |
 
-External items: no certificate, icon, font file, CDN script or embedded service. Pictures: `portrait.jpg` (the owner), two lesson photos with every student blurred, `monogram.svg` as favicon (see `LICENSES.md`). Diploma scans and a quiz-event photo supplied by the owner were **not** published (the quiz photo belongs to the event photographer and shows bystanders, one of them a child).
+External items: no certificate, icon, font file, CDN script or embedded service. Pictures: `portrait.jpg` (the owner) and `monogram.svg` as favicon (see `LICENSES.md`). Two lesson photos (students blurred) were published briefly on 2026-12-05 and then removed at the owner's request. Diploma scans and a quiz-event photo supplied by the owner were **not** published (the quiz photo belongs to the event photographer and shows bystanders, one of them a child).
 
 ## Public / private / omitted
 | Detail | Class | Why |
@@ -33,7 +33,7 @@ External items: no certificate, icon, font file, CDN script or embedded service.
 | Phone, home address | omitted | Course rule and privacy |
 | Grades, transcripts, certificates, documents | omitted | Course rule |
 | Photo of the owner (portrait) | public | Owner's choice on 2026-12-05; the owner states the photographer agreed |
-| Students in lesson photos (many are minors; one jacket showed a school emblem) | blurred beyond recognition | No consent from students, parents or the school was collected, so only the person at the board (the owner, confirmed by him on 2026-12-05) stays sharp; checked visually before publishing |
+| Lesson photos (students, many of them minors) | omitted | Removed from the site at the owner's request on 2026-12-05; earlier versions showed them with every student blurred |
 | Test logins, tokens, hosting credentials | omitted | Public repository |
 
 ## Permissions
