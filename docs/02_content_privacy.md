@@ -1,7 +1,7 @@
 # Content, privacy and ethics
 
 ## Content inventory (kk, ru, en)
-Every text is in `src/assets/i18n.js` (126 keys, identical in kk, ru, en; test T-10).
+Every text is in `src/assets/i18n.js` (137 keys, identical in kk, ru, en; test T-10).
 
 | Section (`data-section`) | Page | Content | kk | ru | en | Source of the facts |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ Every text is in `src/assets/i18n.js` (126 keys, identical in kk, ru, en; test T
 | plans | Home | Three goals (software engineering skills; responsible AI use; game development and cybersecurity, with "no practical experience yet") | yes | yes | yes | Goals 1-2: draft by the AI from the course context, **owner must confirm**; goal 3: owner on 2026-12-05 |
 | subjects | Learning | Six 5th-semester courses (names only) and 17 completed 1st/2nd-year courses grouped by year (24 completed courses in total; electives not listed) | yes | yes | yes | Official curriculum of programme 6B06102 (2024 intake) in kk/ru/en, supplied by the owner on 2026-12-05; course names taken from it. "Foundations of Electrical Engineering II" corrected to "1" as in the curriculum |
 | activities | Learning | Team workflow practice; Philosophy short film; school olympiad achievements (national team; three participations in each of APMO, Silk Road, IZhO with bronze and silver medals); jury and organiser (AMB, NSB, IZhO); olympiad maths tutor (NIS network, private lessons); hobbies | 6 items | 6 items | 6 items | Owner's coursework; everything else stated by the owner in chat on 2026-12-05 (not independently verified) |
-| projects | Learning | Smart Campus Room Availability Checker; Event Registration Service; this site | yes | yes | yes | Owner's course work; no external link for Smart Campus |
+| projects | Learning | This website (featured); Fake, a team clothing-store project (Angular, Django REST, JWT) with a link to the team's public repository; Smart Campus Room Availability Checker; Event Registration Service | yes | yes | yes | Owner's course work; Fake supplied by the owner on 2026-12-05 and checked against the public repository (README, contributors: 16 of 28 commits by the owner's account). Teammates are not named on the site (no permission asked) |
 | contact | Contact | GitHub profile link and public email; no phone, address | yes | yes | yes | Owner's public GitHub username and email chosen by the owner on 2026-12-05 |
 | privacy | Contact | What the site stores and publishes | yes | yes | yes | This document |
 | (all) | all | Navigation labels, buttons, skip link, `alt` text, `aria-label`, page titles, meta descriptions, 404 text | yes | yes | yes | Authored with AI |

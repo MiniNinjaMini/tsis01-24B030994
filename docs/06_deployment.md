@@ -4,7 +4,7 @@
 
 ## Hosting platforms (all must use HTTPS)
 - Hosting: InfinityFree (free plan), free subdomain `minininja.infinityfree.me`. Nothing was bought.
-- Source: GitHub public repository `MiniNinjaMini/Software-Engineering`.
+- Source: GitHub public repository `MiniNinjaMini/tsis01-24B030994`.
 - No other service, CDN or font host is used.
 
 ## Public URL

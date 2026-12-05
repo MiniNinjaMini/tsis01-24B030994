@@ -16,7 +16,7 @@ In the second session (5 December) I gave the real facts. I added my programme (
 The Kazakh text was written and reviewed by AI only; I decided not to wait for a native speaker. Without JavaScript the pages show English. Teacher checkpoints did not take place. The free host shows an anti-bot page to non-browser clients and caches files for 30 days. The repository history contains a corrected author identity, which I explain in the README.
 
 ## Next improvement
-I would add one real project of my own with a screenshot and a link, because the site shows my learning and olympiad background better than finished software. I am interested in game development and cybersecurity but have no experience yet, so that is where my next projects should come from.
+I would add screenshots to the Fake store project, the team web application I worked on most, because the site still shows my olympiad background better than finished software. I am interested in game development and cybersecurity but have no experience yet, so that is where my next projects should come from.
 
 ## What I learned about working with AI
 The agent is fast at structure, code and documents, but it cannot know facts about me, and its first guesses were wrong in small ways that would look like false claims. Running tests, looking at the live site and checking every sentence was what turned generated output into something I can defend.
