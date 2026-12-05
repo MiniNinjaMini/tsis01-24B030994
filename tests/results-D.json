@@ -1,7 +1,7 @@
 {
   "base": "https://minininja.infinityfree.me",
   "browser": "chromium 159.0.8154.6",
-  "run_at": "2026-12-05T10:54:55.689Z",
+  "run_at": "2026-12-05T11:24:31.381Z",
   "results": [
     {
       "test_id": "D-01",
@@ -207,8 +207,8 @@
       "category": "performance",
       "steps": "Sum transferred bytes of home page with all assets; count requests",
       "expected": "Under 120 KB and no third-party requests",
-      "actual": "135.8 KB, hosts: minininja.infinityfree.me",
-      "result": "FAIL",
+      "actual": "100.8 KB, hosts: minininja.infinityfree.me",
+      "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
     },

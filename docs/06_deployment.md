@@ -36,12 +36,17 @@
 
 ### Host behaviour that affected testing
 - **Anti-bot challenge.** On the first visit from a new browser InfinityFree returns its own JavaScript page with status 200, sets a cookie and reloads the same URL with `?i=1`; only that second response is ours. `curl` gets an empty reply because it cannot run the script. Test T-16/D-16 first failed for this reason (status 200 on the challenge page instead of 404); the test now reads the status of the last document response for the URL. The real 404 was confirmed in a second request.
-- **Image re-encoding.** After the second upload (2026-12-05) `assets/portrait.jpg` on the host was 56.6 KB instead of the uploaded 35.0 KB (same picture, re-encoded as baseline JPEG, no metadata). Together with the anti-bot page this made D-19 fail (135.8 KB > 120 KB budget, NFR performance). Fix: the portrait is now a 20.4 KB WebP (`assets/portrait.webp`); local T-19 is 86.3 KB. Result on the host: see "Automated tests on the deployed site".
+- **Image re-encoding.** After the second upload (2026-12-05) `assets/portrait.jpg` on the host was 56.6 KB instead of the uploaded 35.0 KB (same picture, re-encoded as baseline JPEG, no metadata). Together with the anti-bot page this made D-19 fail (135.8 KB > 120 KB budget, NFR performance). Fix: the portrait is now a 20.4 KB WebP (`assets/portrait.webp`); local T-19 is 86.3 KB. Result on the host: D-19 passes (100.8 KB), see "Automated tests on the deployed site".
 - **Stale cache seen by the owner (2026-12-05).** After an upload the owner's browser showed the new `learning.html` with an old cached `i18n.js`, so the new Fake project card was empty (missing keys were blanked and hidden). The server had the correct files. Fixes: `?v=<hash>` on CSS/JS references (`tools/version-assets.cjs`) and `app.js` now keeps the static English text when a key is missing from the dictionary (checked by serving a stale `i18n.js` in Playwright).
 - **Caching.** The host sends `cache-control: max-age=2592000` (30 days). After uploading a new version, visitors may need a hard reload to see it.
 
 ## Automated tests on the deployed site
-`tests/results-D.json`: **23/23 PASS** (Chromium, 2026-12-05) after the D-16 test fix described above. First run: 22/23 (D-16 failed because of the anti-bot page). Evidence: `docs/evidence/D-*.png`.
+`tests/results-D.json`: **23/23 PASS** (Chromium, final upload of 2026-12-05). History of runs on the host:
+1. first upload: 22/23, D-16 failed because of the host's anti-bot page; the test was corrected to read the last document status;
+2. second upload: 22/23, D-19 failed (135.8 KB) because the host re-encoded `portrait.jpg` to 56.6 KB; the portrait became a 20.4 KB WebP;
+3. final upload: 23/23; home page 100.8 KB including the anti-bot page; every file on the host byte-identical to `src/` (compared with a fresh browser session; `.htaccess` itself is not served); `portrait.webp` served unchanged; `http://` → 301 → `https://`; Kazakh text and the new Fake card render in kk/ru/en.
+
+Evidence: `docs/evidence/D-*.png`.
 
 ## Screenshots (deployed site, 2026-12-05)
 | Language | Laptop (1366×800) | Phone (375×812) |
