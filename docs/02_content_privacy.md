@@ -1,11 +1,11 @@
 # Content, privacy and ethics
 
 ## Content inventory (kk, ru, en)
-Every text is in `src/assets/i18n.js` (86 keys, identical in kk, ru, en; test T-10).
+Every text is in `src/assets/i18n.js` (92 keys, identical in kk, ru, en; test T-10).
 
 | Section (`data-section`) | Page | Content | kk | ru | en | Source of the facts |
 | --- | --- | --- | --- | --- | --- | --- |
-| intro | Home | Greeting, KBTU, course project statement, two buttons, monogram picture | yes | yes | yes | Owner, course brief |
+| intro | Home | Greeting, short lead (olympiads to software engineering, 3rd year, course project), two buttons, monogram with decorative maths symbols, four figures (3rd year; 9 = 3 participations in each of 3 international olympiads; 2nd year of tutoring; 3 site languages), decorative ticker of interests | yes | yes | yes | Owner, course brief |
 | education | Home | KBTU, Almaty; major and year (Computing Systems and Software, VTiPO, 3rd year, School of Information Technology and Engineering); secondary school (TAMOS Education, private) | yes | yes | yes | Owner, in chat on 2026-12-05 |
 | plans | Home | Three goals (software engineering skills; responsible AI use; game development and cybersecurity, with "no practical experience yet") | yes | yes | yes | Goals 1-2: draft by the AI from the course context, **owner must confirm**; goal 3: owner on 2026-12-05 |
 | subjects | Learning | Six current-semester subjects with one-line descriptions | yes | yes | yes | Subjects named by the owner in the course workspace; descriptions are generic |
