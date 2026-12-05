@@ -38,6 +38,8 @@
     for (i = 0; i < nodes.length; i++) {
       el = nodes[i];
       key = el.getAttribute('data-i18n');
+      // A key missing from every dictionary (e.g. an old cached i18n.js) keeps the static English text.
+      if (!Object.prototype.hasOwnProperty.call(dict.en || {}, key)) { continue; }
       val = t(lang, key);
       el.textContent = val;
       el.hidden = val === '';

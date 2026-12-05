@@ -4,6 +4,7 @@
 Static personal website for TSIS #01 in `src/` (HTML, CSS, vanilla JavaScript). Three languages: Kazakh (kk), Russian (ru), English (en). No framework, no runtime dependency, no external request, no backend, no login.
 
 ## Commands
+- `node tools/version-assets.cjs` after changing `style.css`, `i18n.js` or `app.js` (adds `?v=<hash>` so browsers do not keep an old cached copy; the host caches for 30 days).
 - `node tools/serve.cjs 8099`: serve `src/` locally.
 - `npm test`: run the Playwright browser tests against the local server (`--url <https-url>` for the deployed site).
 - `node tools/results-to-csv.cjs`: rebuild `docs/tests.csv` from `tests/results-*.json`.

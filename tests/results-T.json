@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:8099",
   "browser": "chromium 159.0.8154.6",
-  "run_at": "2026-12-05T10:56:04.744Z",
+  "run_at": "2026-12-05T11:09:41.525Z",
   "results": [
     {
       "test_id": "T-01",
@@ -207,7 +207,7 @@
       "category": "performance",
       "steps": "Sum transferred bytes of home page with all assets; count requests",
       "expected": "Under 120 KB and no third-party requests",
-      "actual": "86.3 KB, hosts: 127.0.0.1:8099",
+      "actual": "86.5 KB, hosts: 127.0.0.1:8099",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
