@@ -33,7 +33,7 @@ External items: no certificate, icon, font file, CDN script or embedded service.
 | Phone, home address | omitted | Course rule and privacy |
 | Grades, transcripts, certificates, documents | omitted | Course rule |
 | Photo of the owner (portrait) | public | Owner's choice on 2026-12-05; the owner states the photographer agreed |
-| Students in lesson photos (many are minors; one jacket showed a school emblem) | blurred beyond recognition | No consent from students, parents or the school was collected, so only the person at the board stays sharp; checked visually before publishing |
+| Students in lesson photos (many are minors; one jacket showed a school emblem) | blurred beyond recognition | No consent from students, parents or the school was collected, so only the person at the board (the owner, confirmed by him on 2026-12-05) stays sharp; checked visually before publishing |
 | Test logins, tokens, hosting credentials | omitted | Public repository |
 
 ## Permissions
