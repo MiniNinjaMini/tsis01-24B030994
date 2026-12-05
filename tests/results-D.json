@@ -1,7 +1,7 @@
 {
   "base": "https://minininja.infinityfree.me",
-  "browser": "chromium chromium",
-  "run_at": "2026-12-05T10:01:34.658Z",
+  "browser": "chromium 159.0.8154.6",
+  "run_at": "2026-12-05T10:54:55.689Z",
   "results": [
     {
       "test_id": "D-01",
@@ -18,7 +18,7 @@
       "test_id": "D-02",
       "ac_id": "AC-02",
       "category": "language",
-      "steps": "Open home page, click KK",
+      "steps": "Open home page, click KZ (lang-kk)",
       "expected": "Kazakh h1 and <html lang=\"kk\">",
       "actual": "html lang=kk; h1=\"Олимпиадалық есептерден инженерлік есептерге.\"",
       "result": "PASS",
@@ -73,7 +73,7 @@
       "test_id": "D-07",
       "ac_id": "AC-06",
       "category": "navigation",
-      "steps": "Choose KK on home, click \"Learning\" in nav, then \"Contact\"",
+      "steps": "Choose KZ (lang-kk) on home, click \"Learning\" in nav, then \"Contact\"",
       "expected": "Language stays kk on both pages",
       "actual": "learning: lang=kk, h1=\"Пәндер\"; contact: lang=kk, h1=\"Байланыс\"",
       "result": "PASS",
@@ -108,7 +108,7 @@
       "category": "i18n",
       "steps": "Compare dictionary keys and look for untranslated strings",
       "expected": "Same keys in kk, ru, en; no kk/ru string equal to its English text (except names and \"GitHub\"/product names)",
-      "actual": "126 keys, kk/ru/en identical key sets, no untranslated strings",
+      "actual": "135 keys, kk/ru/en identical key sets, no untranslated strings",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
@@ -163,7 +163,7 @@
       "category": "links",
       "steps": "Fetch every internal link and asset of the 4 pages; list every URL scheme used",
       "expected": "All internal targets answer 200; no http:// URL anywhere; external links are https",
-      "actual": "8 internal URLs answered 200; 5 external https links (https://github.com/MiniNinjaMini/Software-Engineering, https://www.instagram.com/p/Chr1YGIMGcb/, https://www.haileybury.kz/en/almaty/news/invitation-to-national-science-battles-2025, https://github.com/MiniNinjaMini, mailto:taco.2006@mail.ru); no http:// found",
+      "actual": "9 internal URLs answered 200; 6 external https links (https://github.com/MiniNinjaMini/tsis01-24B030994, https://www.instagram.com/p/Chr1YGIMGcb/, https://www.haileybury.kz/en/almaty/news/invitation-to-national-science-battles-2025, https://github.com/gatiyatullin-ibragim/Fake, https://github.com/MiniNinjaMini, mailto:taco.2006@mail.ru); no http:// found",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
@@ -207,8 +207,8 @@
       "category": "performance",
       "steps": "Sum transferred bytes of home page with all assets; count requests",
       "expected": "Under 120 KB and no third-party requests",
-      "actual": "76.6 KB, hosts: minininja.infinityfree.me",
-      "result": "PASS",
+      "actual": "135.8 KB, hosts: minininja.infinityfree.me",
+      "result": "FAIL",
       "date": "2026-12-05",
       "evidence": ""
     },
@@ -227,7 +227,7 @@
       "test_id": "D-21",
       "ac_id": "AC-06",
       "category": "language",
-      "steps": "Open index.html?lang=ru, click KK, read the address bar, reload",
+      "steps": "Open index.html?lang=ru, click KZ (lang-kk), read the address bar, reload",
       "expected": "URL shows lang=kk and the page stays Kazakh after reload",
       "actual": "url=/index.html?lang=kk&i=1; after reload lang=kk",
       "result": "PASS",

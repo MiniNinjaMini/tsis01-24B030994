@@ -16,7 +16,7 @@ Every text is in `src/assets/i18n.js` (135 keys, identical in kk, ru, en; test T
 | privacy | Contact | What the site stores and publishes | yes | yes | yes | This document |
 | (all) | all | Navigation labels, buttons, skip link, `alt` text, `aria-label`, page titles, meta descriptions, 404 text | yes | yes | yes | Authored with AI |
 
-External items: no certificate, icon, font file, CDN script or embedded service. Pictures: `portrait.jpg` (the owner) and `monogram.svg` as favicon (see `LICENSES.md`). Two lesson photos (students blurred) were published briefly on 2026-12-05 and then removed at the owner's request. Diploma scans and a quiz-event photo supplied by the owner were **not** published (the quiz photo belongs to the event photographer and shows bystanders, one of them a child).
+External items: no certificate, icon, font file, CDN script or embedded service. Pictures: `portrait.webp` (the owner) and `monogram.svg` as favicon (see `LICENSES.md`). Two lesson photos (students blurred) were published briefly on 2026-12-05 and then removed at the owner's request. Diploma scans and a quiz-event photo supplied by the owner were **not** published (the quiz photo belongs to the event photographer and shows bystanders, one of them a child).
 
 ## Public / private / omitted
 | Detail | Class | Why |
