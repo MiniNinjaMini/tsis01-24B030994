@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:8099",
   "browser": "chromium chromium",
-  "run_at": "2026-12-05T08:27:51.898Z",
+  "run_at": "2026-12-05T08:29:53.115Z",
   "results": [
     {
       "test_id": "T-01",
@@ -108,7 +108,7 @@
       "category": "i18n",
       "steps": "Compare dictionary keys and look for untranslated strings",
       "expected": "Same keys in kk, ru, en; no kk/ru string equal to its English text (except names and \"GitHub\"/product names)",
-      "actual": "87 keys, kk/ru/en identical key sets, no untranslated strings",
+      "actual": "86 keys, kk/ru/en identical key sets, no untranslated strings",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
@@ -163,7 +163,7 @@
       "category": "links",
       "steps": "Fetch every internal link and asset of the 4 pages; list every URL scheme used",
       "expected": "All internal targets answer 200; no http:// URL anywhere; external links are https",
-      "actual": "8 internal URLs answered 200; 4 external https links (https://github.com/MiniNinjaMini/Software-Engineering, https://github.com/baiz170/Practice14, https://github.com/MiniNinjaMini, mailto:taco.2006@mail.ru); no http:// found",
+      "actual": "8 internal URLs answered 200; 3 external https links (https://github.com/MiniNinjaMini/Software-Engineering, https://github.com/MiniNinjaMini, mailto:taco.2006@mail.ru); no http:// found",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
@@ -207,7 +207,7 @@
       "category": "performance",
       "steps": "Sum transferred bytes of home page with all assets; count requests",
       "expected": "Under 120 KB and no third-party requests",
-      "actual": "43.9 KB, hosts: 127.0.0.1:8099",
+      "actual": "43.7 KB, hosts: 127.0.0.1:8099",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
