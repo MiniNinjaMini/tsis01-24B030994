@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:8099",
   "browser": "chromium chromium",
-  "run_at": "2026-12-05T09:14:11.186Z",
+  "run_at": "2026-12-05T09:19:13.867Z",
   "results": [
     {
       "test_id": "T-01",
@@ -108,7 +108,7 @@
       "category": "i18n",
       "steps": "Compare dictionary keys and look for untranslated strings",
       "expected": "Same keys in kk, ru, en; no kk/ru string equal to its English text (except names and \"GitHub\"/product names)",
-      "actual": "106 keys, kk/ru/en identical key sets, no untranslated strings",
+      "actual": "127 keys, kk/ru/en identical key sets, no untranslated strings",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
@@ -207,7 +207,7 @@
       "category": "performance",
       "steps": "Sum transferred bytes of home page with all assets; count requests",
       "expected": "Under 120 KB and no third-party requests",
-      "actual": "57.4 KB, hosts: 127.0.0.1:8099",
+      "actual": "61.8 KB, hosts: 127.0.0.1:8099",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""

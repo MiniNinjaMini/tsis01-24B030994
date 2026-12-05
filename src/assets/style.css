@@ -134,11 +134,20 @@ main{counter-reset:sec}
 .m-grade{font:.78rem var(--mono);color:var(--muted)}
 
 /* compact subjects */
-.cards.compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.cards.compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .cards.compact .card{display:flex;align-items:center;gap:16px;padding:16px 18px}
 .cards.compact .card::before{margin:0;flex:none;width:48px;height:48px;font-size:1.05rem}
 .cards.compact h3{margin:0;font-size:1rem;overflow-wrap:normal;hyphens:auto}
 
+/* completed courses */
+.done{margin-top:56px;padding-top:32px;border-top:1px dashed var(--line)}
+.sub-h{font-size:clamp(1.3rem,3vw,1.7rem)}
+.block>.wrap .sub-h::before{content:none}
+.year-h{font:600 .85rem var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.1em;margin:22px 0 10px}
+.chips-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips-list li{font-size:.92rem;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips-list li::before{content:"✓ " / "";color:var(--teal);font-family:var(--mono)}
+.done .note{margin-top:18px}
 /* featured project */
 .card.featured{grid-column:1/-1;padding:32px;background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(23,23,31,.9) 55%);border-color:rgba(182,156,255,.45)}
 .card.featured h3{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.02em}

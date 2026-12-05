@@ -1,15 +1,15 @@
 # Content, privacy and ethics
 
 ## Content inventory (kk, ru, en)
-Every text is in `src/assets/i18n.js` (106 keys, identical in kk, ru, en; test T-10).
+Every text is in `src/assets/i18n.js` (127 keys, identical in kk, ru, en; test T-10).
 
 | Section (`data-section`) | Page | Content | kk | ru | en | Source of the facts |
 | --- | --- | --- | --- | --- | --- | --- |
 | intro | Home | Greeting, short lead (olympiads to software engineering, 3rd year, course project), two buttons, monogram with decorative maths symbols, four figures (3rd year; 9 = 3 participations in each of 3 international olympiads; 2nd year of tutoring; 3 site languages), decorative ticker of interests | yes | yes | yes | Owner, course brief |
 | olympiads (no `data-section`, extra block) | Home | Seven school-year awards: Silk Road 2022 bronze, 2023 silver; Republican Olympiad in Mathematics 2022 silver, 2023 silver, 2024 bronze; APMO 2024 bronze; IZhO 2024 prize place | yes | yes | yes | Read by the AI from scans of the owner's diplomas on 2026-12-05 (degree, event, year, grade only). The scans are **not** in the repository or on the site; diploma numbers, signatures and supervisor names are omitted. Some diplomas were lost, which the page says |
-| education | Home | KBTU, Almaty; major and year (Computing Systems and Software, VTiPO, 3rd year, School of Information Technology and Engineering); secondary school (TAMOS Education, private) | yes | yes | yes | Owner, in chat on 2026-12-05 |
+| education | Home | KBTU, Almaty; major and year (Computer Technology and Software, 6B06102, 3rd year, School of Information Technology and Engineering); secondary school (TAMOS Education, private) | yes | yes | yes | Owner, in chat on 2026-12-05 |
 | plans | Home | Three goals (software engineering skills; responsible AI use; game development and cybersecurity, with "no practical experience yet") | yes | yes | yes | Goals 1-2: draft by the AI from the course context, **owner must confirm**; goal 3: owner on 2026-12-05 |
-| subjects | Learning | Six current-semester subject names (descriptions removed on 2026-12-05 to reduce text) | yes | yes | yes | Subjects named by the owner in the course workspace; descriptions are generic |
+| subjects | Learning | Six 5th-semester courses (names only) and 17 completed 1st/2nd-year courses grouped by year (24 completed courses in total; electives not listed) | yes | yes | yes | Official curriculum of programme 6B06102 (2024 intake) in kk/ru/en, supplied by the owner on 2026-12-05; course names taken from it. "Foundations of Electrical Engineering II" corrected to "1" as in the curriculum |
 | activities | Learning | Team workflow practice; Philosophy short film; school olympiad achievements (national team; three participations in each of APMO, Silk Road, IZhO with bronze and silver medals); jury and organiser (AMB, NSB, IZhO); olympiad maths tutor (NIS network, private lessons); hobbies | 6 items | 6 items | 6 items | Owner's coursework; everything else stated by the owner in chat on 2026-12-05 (not independently verified) |
 | projects | Learning | Smart Campus Room Availability Checker; Event Registration Service; this site | yes | yes | yes | Owner's course work; no external link for Smart Campus |
 | contact | Contact | GitHub profile link and public email; no phone, address | yes | yes | yes | Owner's public GitHub username and email chosen by the owner on 2026-12-05 |
