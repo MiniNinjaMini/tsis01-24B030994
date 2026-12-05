@@ -16,7 +16,7 @@ Every text is in `src/assets/i18n.js` (126 keys, identical in kk, ru, en; test T
 | privacy | Contact | What the site stores and publishes | yes | yes | yes | This document |
 | (all) | all | Navigation labels, buttons, skip link, `alt` text, `aria-label`, page titles, meta descriptions, 404 text | yes | yes | yes | Authored with AI |
 
-External items: **none**. No photograph, certificate, icon, font file, CDN script or embedded service. The only picture is `monogram.svg`, own drawing (see `LICENSES.md`).
+External items: no certificate, icon, font file, CDN script or embedded service. Pictures: `portrait.jpg` (the owner), two lesson photos with every student blurred, `monogram.svg` as favicon (see `LICENSES.md`). Diploma scans and a quiz-event photo supplied by the owner were **not** published (the quiz photo belongs to the event photographer and shows bystanders, one of them a child).
 
 ## Public / private / omitted
 | Detail | Class | Why |
@@ -32,7 +32,8 @@ External items: **none**. No photograph, certificate, icon, font file, CDN scrip
 | Student ID, group | omitted from the site | Private identifier; used only in the submission form. The owner asked not to show the group (it belongs to a single course) |
 | Phone, home address | omitted | Course rule and privacy |
 | Grades, transcripts, certificates, documents | omitted | Course rule |
-| Photos of the owner or other people | omitted | Course rule; no permission scenario needed |
+| Photo of the owner (portrait) | public | Owner's choice on 2026-12-05; the owner states the photographer agreed |
+| Students in lesson photos (many are minors; one jacket showed a school emblem) | blurred beyond recognition | No consent from students, parents or the school was collected, so only the person at the board stays sharp; checked visually before publishing |
 | Test logins, tokens, hosting credentials | omitted | Public repository |
 
 ## Permissions
