@@ -25,6 +25,7 @@ External items: **none**. No photograph, certificate, icon, font file, CDN scrip
 | University (KBTU), city | public | Course brief asks for it |
 | Current subject names | public | Not sensitive; descriptions are generic and contain no grades |
 | Course projects, public repository link | public | Already public; links only when safe |
+| Links to AMB (Instagram post of maths.battles) and NSB (Haileybury Almaty news page) | public | Public event pages supplied by the owner on 2026-12-05; plain links, nothing embedded, no tracking on this site |
 | GitHub username | public | The contact method |
 | Major, year, secondary school, hobbies, olympiad achievements, jury roles, tutoring work, interests | public | Course asks for them; supplied by the owner on 2026-12-05. No students, places of lessons or prices are named |
 | Email (taco.2006@mail.ru) | public | The owner chose to publish it as a second contact method on 2026-12-05 (risk: spam) |
