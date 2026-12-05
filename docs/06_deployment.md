@@ -4,7 +4,7 @@
 
 ## Hosting platforms (all must use HTTPS)
 - Hosting: InfinityFree (free plan), subdomain `*.freedev.app` (planned: `24b030994.freedev.app`, to be confirmed).
-- Source: GitHub public repository `baiz170/tsis01-24B030994`.
+- Source: GitHub public repository `MiniNinjaMini/Software-Engineering`.
 - No other service, CDN or font host is used.
 
 ## Public URL

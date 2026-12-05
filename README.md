@@ -5,7 +5,7 @@ Baidavletov Sanzhar, ID 24B030994, group G26. Course: AI-Driven Software Enginee
 
 ## Links
 - Website (HTTPS): {{SITE_URL}}
-- Repository: https://github.com/baiz170/tsis01-24B030994
+- Repository: https://github.com/MiniNinjaMini/Software-Engineering
 - Release tag: `v1.0`
 - Vibe-coding tool: Claude Code (Anthropic), model claude-sonnet-5-5
 

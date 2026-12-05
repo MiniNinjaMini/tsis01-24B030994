@@ -10,6 +10,7 @@ const args = process.argv.slice(2);
 const argVal = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 const BASE = (argVal('--url', 'http://127.0.0.1:8099')).replace(/\/$/, '');
 const PREFIX = argVal('--prefix', BASE.startsWith('https://') && !BASE.includes('127.0.0.1') ? 'D' : 'T');
+const OWNER_EMAIL = 'taco.2006@mail.ru'; // public contact email chosen by the owner
 const EVID = path.join(__dirname, '..', 'docs', 'evidence');
 const SRC = path.join(__dirname, '..', 'src');
 fs.mkdirSync(EVID, { recursive: true });
@@ -132,18 +133,20 @@ test('AC-07', 'i18n', 'Compare dictionary keys and look for untranslated strings
   }
   return { pass: problems.length === 0, actual: problems.length ? problems.join('; ') : `${keys.length} keys, kk/ru/en identical key sets, no untranslated strings` };
 });
-test('AC-08', 'privacy', 'Open every page in every language; search visible text and links for phone, email, street address patterns; open contact page', 'No phone/email/address; contact link is https://github.com/baiz170', async ({ page }) => {
+test('AC-08', 'privacy', 'Open every page in every language; search visible text and links for phone, email, street address patterns; open contact page', 'No phone or address; the only email is the owner\'s public one, only on the contact page; contact link is https://github.com/MiniNinjaMini', async ({ page }) => {
   const hits = [];
   for (const l of LANGS) for (const f of PAGES) {
     await open(null, page, l, f);
     const txt = await page.evaluate(() => document.body.innerText + ' ' + [...document.querySelectorAll('a')].map((a) => a.href).join(' '));
-    if (/mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(txt)) hits.push(`${l}/${f}: email`);
+    const mails = (txt.match(/[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}/gi) || []).filter((m) => !(f === 'contact.html' && m.toLowerCase() === OWNER_EMAIL));
+    if (mails.length) hits.push(`${l}/${f}: email ${mails.join(' ')}`);
     if (/(\+?\d[\d\s().-]{8,}\d)/.test(txt.replace(/https?:\/\/\S+/g, ''))) hits.push(`${l}/${f}: phone-like`);
     if (/\b(ул\.|улица|көшесі|street|st\.)\s*\d/i.test(txt)) hits.push(`${l}/${f}: address-like`);
   }
   await open(null, page, 'en', 'contact.html');
-  const href = await page.getAttribute('a[href^="https://github.com/baiz170"].btn', 'href');
-  return { pass: hits.length === 0 && href === 'https://github.com/baiz170', actual: hits.length ? hits.join(', ') : `no private-data patterns on 9 page views; contact link=${href}`, shot: true };
+  const href = await page.getAttribute('a[href^="https://github.com/MiniNinjaMini"].btn', 'href');
+  const mail = await page.getAttribute('a[href^="mailto:"]', 'href');
+  return { pass: hits.length === 0 && href === 'https://github.com/MiniNinjaMini' && mail === 'mailto:' + OWNER_EMAIL, actual: hits.length ? hits.join(', ') : `no phone/address patterns and no other emails on 9 page views; contact link=${href}; email link=${mail}`, shot: true };
 });
 test('AC-09', 'accessibility', 'Check every page and language: image alt, one h1, skip link is first focusable, lang buttons have accessible names', 'All true', async ({ page }) => {
   const bad = [];
@@ -207,6 +210,7 @@ test('AC-11', 'links', 'Fetch every internal link and asset of the 4 pages; list
     const urls = await page.evaluate(() => [...document.querySelectorAll('a[href],link[href],script[src],img[src]')].map((e) => e.href || e.src));
     for (const u of urls) {
       if (u.startsWith('http://') && !u.startsWith('http://127.0.0.1')) bad.push(`insecure ${u}`);
+      if (u.startsWith('mailto:')) { ext.add(u); continue; }
       const same = u.startsWith(BASE);
       if (!same) { ext.add(u); if (!u.startsWith('https://')) bad.push(`non-https external ${u}`); continue; }
       const clean = u.split('?')[0].split('#')[0];

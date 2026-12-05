@@ -6,7 +6,7 @@ FR-04,FR,,Subjects section lists the owner's current subjects with accurate one-
 FR-05,FR,,Activities section shows team and course activities (optional hobbies and achievements stay hidden until filled),medium,1
 FR-06,FR,,"Projects section shows course projects, with links only to public repositories",high,1
 FR-07,FR,,Plans section states the owner's study and skill goals,medium,1
-FR-08,FR,,"Contact section gives a contact method without exposing phone, home address or email, plus a privacy statement",high,1
+FR-08,FR,,"Contact section gives a contact method (GitHub profile, owner's public email) without exposing phone or home address, plus a privacy statement",high,1
 FR-09,FR,,"The chosen language is kept when the visitor moves between pages, even if browser storage is blocked",high,2
 FR-10,FR,,On narrow screens the navigation collapses into a menu that works with keyboard and Escape,medium,2
 FR-11,FR,,A friendly 404 page in the chosen language is shown for unknown addresses,low,2
@@ -34,7 +34,7 @@ AC-04,AC,US-04,"Given a 375 px wide screen (and 320, 768, 1280), When I open any
 AC-05,AC,US-04,"Given a 375 px wide screen, When I activate the menu button with the keyboard, Then the navigation opens and Escape closes it",medium,2
 AC-06,AC,US-05,"Given I chose a language, When I follow a navigation link, Then the next page opens in the same language, also when localStorage is blocked",high,2
 AC-07,AC,US-06,"Given any language, When I browse the pages, Then the sections intro, education, subjects, activities, projects, plans, contact and privacy exist with text and have the same translated keys",high,1
-AC-08,AC,US-07,"Given the contact page, When I read all pages in all languages, Then no phone, email or address appears and a GitHub profile link is offered",high,1
+AC-08,AC,US-07,"Given the contact page, When I read all pages in all languages, Then no phone or address appears, the only email is the owner's public one on the contact page, and a GitHub profile link is offered",high,1
 AC-09,AC,US-08,"Given any page, When I use keyboard or inspect the markup, Then images have alt text, there is one h1, the skip link is first and text contrast is at least 4.5:1",high,2
 AC-10,AC,US-09,"Given any page and language, When I read the head, Then charset is utf-8, a viewport tag exists and title and description are present and differ per language",medium,2
 AC-11,AC,US-10,"Given the site, When all internal links and assets are requested, Then every one answers 200, no http:// URL is used and unknown addresses show the friendly 404 page",high,2

@@ -28,7 +28,7 @@ Three pages (Home, Learning, Contact) + 404; three languages; light/dark theme f
 | --- | --- | --- | --- | --- |
 | RK-01 | Oversharing private details on a public site | medium | high | Classification in `02_content_privacy.md`; no phone, address, grades, documents, private photos; automated check AC-08 |
 | RK-02 | AI-written text contains false claims or is generic | high | high | Every claim limited to facts the owner provided or the course record; owner must confirm each fact before launch |
-| RK-03 | Kazakh text is unnatural (machine-written) | medium | medium | Separate review by a second AI reviewer (`ai/exchange-07.md`); native-speaker review still required |
+| RK-03 | Kazakh text is unnatural (machine-written) | medium | medium | Separate review by a second AI reviewer (`ai/exchange-07.md`). No native-speaker review: the owner has no Kazakh reviewer and decided on 2026-12-05 to rely on the AI review (accepted risk) |
 | RK-04 | Free host adds scripts/challenges or breaks the 404 page or headers | medium | medium | Test the deployed URL with the same suite (`--url`); record limits in `06_deployment.md` |
 | RK-05 | Language lost when storage is blocked or on the 404 page | medium | medium | `?lang=` carried on internal links (AC-06; defect found and fixed) |
 | RK-06 | Mixed content / http assets after upload | low | high | No external assets at all; AC-11 test; CSP meta |
@@ -42,7 +42,7 @@ No login or admin area, no contact form, no comments, no analytics or cookies, n
 | --- | --- | --- |
 | 1 | FR-01..FR-08, NFR-01..NFR-06, US-01..US-03, US-06, US-07 (language switching, content sections, contact, privacy, responsive, a11y basics) | Done: code at commit `5e3ab3f`, tests T-01..T-19 pass |
 | 2 | FR-09..FR-11, NFR-07, US-04, US-05, US-08..US-10 (language persistence, mobile menu, 404, accessibility depth, metadata, links/HTTPS) | Done locally; deployed-site checks pending |
-| Next | Fill optional items (major, high school, hobbies, achievements); native review of Kazakh; deploy and run `npm run test:deployed` | Open (owner) |
+| Next | Optional items filled on 2026-12-05 (major, school, hobbies; achievements left hidden); native Kazakh review not done (accepted risk, RK-03); deploy and run `npm run test:deployed` | Partly done |
 
 Priority order inside an iteration: high first (language switching, content, privacy), then medium (menu, metadata), then low (404 page).
 
