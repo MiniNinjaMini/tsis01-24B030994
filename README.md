@@ -1,7 +1,7 @@
 # TSIS #01 personal website
 
 ## Student
-Baidavletov Sanzhar, ID 24B030994, group G26. Course: AI-Driven Software Engineering (CSCI2208), Kazakh-British Technical University (KBTU), Almaty.
+Baidavletov Sanzhar, ID 24B030994, practice group Tue, 13 - 16. Course: AI-Driven Software Engineering (CSCI2208), Kazakh-British Technical University (KBTU), Almaty.
 
 ## Links
 - Website (HTTPS): https://minininja.infinityfree.me
