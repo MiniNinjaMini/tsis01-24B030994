@@ -10,10 +10,11 @@ In the second session (5 December) I gave the real facts. I added my programme (
 - The tests can fail: in the first session six deliberate breakages were tried and the one that was missed led to a better test.
 - Three findings of the AI code reviewer were reproduced with failing tests before they were fixed.
 - On the live site the custom 404 page works, our security headers are sent and the host injects nothing. The first live check found that `http://` was not redirected to HTTPS; I added a redirect and checked that it returns 301 without a loop. A failing test turned out to be caused by the host's anti-bot page, not by the site, and I recorded that instead of hiding it.
+- A classmate tested the live site on an iPhone 15 Pro Max in Safari without hints and completed every task.
 - I checked every published fact myself. Photos from my lessons were first shown with the students blurred, and in the end I removed them, because I have no consent from the students.
 
 ## Remaining limitations
-The Kazakh text was written and reviewed by AI only; I decided not to wait for a native speaker. Without JavaScript the pages show English. Teacher checkpoints did not take place. The free host shows an anti-bot page to non-browser clients and caches files for 30 days. The repository history contains a corrected author identity, which I explain in the README.
+The Kazakh text was written and reviewed by AI only; I decided not to wait for a native speaker. Without JavaScript the pages show English. Teacher checkpoints did not take place. The free host shows an anti-bot page to non-browser clients and caches files for 30 days.
 
 ## Next improvement
 I would add screenshots to the Fake store project, the team web application I worked on most, because the site still shows my olympiad background better than finished software. I am interested in game development and cybersecurity but have no experience yet, so that is where my next projects should come from.

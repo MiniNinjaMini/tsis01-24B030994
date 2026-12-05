@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Build submission/01_Report.pdf, 03_AI_Evidence.pdf, 05_presentation.pptx from the repo sources.
-Run from repo root: python3 tools/build_submission.py   (needs: markdown, playwright, python-pptx)"""
-import base64, csv, html, pathlib, re, markdown
-from playwright.sync_api import sync_playwright
+Run from repo root: python3 tools/build_submission.py   (needs: python markdown, python-pptx; Node.js playwright for PDF)"""
+import base64, csv, html, pathlib, re, subprocess, markdown
 from pptx import Presentation
 from pptx.util import Inches, Pt
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -25,12 +24,9 @@ def pdf(parts, out, title):
     body = "".join(f'<div class="{"pb" if i else ""}">{h}</div>' for i, h in enumerate(parts))
     doc = f"<!doctype html><meta charset=utf-8><title>{title}</title><style>{CSS}</style>{body}"
     tmp = R / 'submission' / '_tmp.html'; tmp.write_text(doc, encoding='utf-8')
-    with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(); pg.goto(tmp.as_uri())
-        pg.pdf(path=str(out), format='A4', margin=dict(top='16mm', bottom='16mm', left='14mm', right='14mm'), print_background=True)
-        b.close()
+    subprocess.run(['node', str(R / 'tools' / 'html2pdf.cjs'), str(tmp), str(out)], check=True, cwd=R)
     tmp.unlink()
-cover = lambda t: f"<h1>{t}</h1><p><b>Student:</b> Baidavletov Sanzhar &nbsp; <b>ID:</b> 24B030994 &nbsp; <b>Group:</b> G26<br><b>Repository:</b> https://github.com/MiniNinjaMini/tsis01-24B030994<br><b>Site:</b> {{{{SITE_URL}}}}<br><b>Tool:</b> Claude Code (Anthropic), claude-sonnet-5-5</p><p><b>Honest status:</b> the site is built and automatically tested (23/23, Chromium, local). Deployment, manual testing with another person, teacher checkpoints and native-speaker Kazakh review are recorded in the documents only if they took place; otherwise they are marked NOT DONE.</p>"
+cover = lambda t: f"<h1>{t}</h1><p><b>Student:</b> Baidavletov Sanzhar &nbsp; <b>ID:</b> 24B030994 &nbsp; <b>Group:</b> G26<br><b>Repository:</b> https://github.com/MiniNinjaMini/tsis01-24B030994<br><b>Site:</b> https://minininja.infinityfree.me<br><b>Release:</b> tag v1.0<br><b>Tool:</b> Claude Code (Anthropic): claude-sonnet-5-5 (2026-12-02), claude-opus-5-5 (2026-12-05)</p><p><b>Status:</b> deployed on InfinityFree on 2026-12-05 over HTTPS; 23/23 automated browser checks pass locally and on the live site (Chromium); manual test with one classmate on iPhone 15 Pro Max / Safari; teacher checkpoints were not held; Kazakh text reviewed by AI only.</p>"
 D = R / 'docs'
 sec = ['01_requirements', '02_content_privacy', '03_design', '04_testing', '05_ai_review', '06_deployment', '07_reflection', '08_checkpoints']
 pdf([cover('TSIS #01 Report: Vibe-Coded Personal Website')] + [md2html(D / f'{s}.md') for s in sec] + ['<h1>Requirements table</h1>' + csv_table(D / 'requirements.csv'), '<h1>Tests table</h1>' + csv_table(D / 'tests.csv')], R / 'submission/01_Report.pdf', 'TSIS01 Report')
@@ -47,12 +43,17 @@ def slide(title, bullets, img=None):
     tb = s.shapes.add_textbox(Inches(0.6), Inches(1.5), w, Inches(5.4)); tf = tb.text_frame; tf.word_wrap = True
     for i, b in enumerate(bullets):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph(); p.text = "• " + b; p.font.size = Pt(20); p.space_after = Pt(8)
-    if img and (R / img).exists(): s.shapes.add_picture(str(R / img), Inches(7), Inches(1.5), height=Inches(5.2))
-slide('Personal website in three languages', ['Baidavletov Sanzhar, 24B030994, G26', 'Course project TSIS #01: vibe-coded website', 'Built with Claude Code (Anthropic)', 'Languages: Kazakh, Russian, English'], 'docs/evidence/T-01.png')
-slide('How it was built', ['Requirements and acceptance criteria first (AC-01..AC-11)', 'Plain HTML, CSS, one JavaScript file: no framework, no external requests', 'One page markup, texts in window.I18N dictionaries', 'Language: ?lang= link, then saved choice, then English'])
-slide('Key features', ['Home, Learning, Contact, friendly 404 page', 'Language switch on every page, remembered between pages', 'Mobile menu; works at 320-1280 px; light and dark theme', 'Privacy by design: no phone, address, forms or tracking'], 'docs/evidence/T-menu-open.png')
-slide('Quality evidence', [f'{npass} of {len(tests)} automated browser tests pass (Chromium, local)', 'Six deliberate breakages: five caught, one missed and then fixed', 'AI code review: claims reproduced by failing tests before fixing', 'Secret scan of files and history: nothing found'])
-slide('Challenges', ['A reviewer found real bugs (language lost on 404, URL not updated, button names)', 'AI advice not trusted blindly: 5 suggestions rejected with reasons', 'Kazakh text needs a native speaker', 'AI cannot invent personal facts: optional items stay hidden'])
-slide('Status and next steps', ['Done: site, tests, documentation, AI evidence', 'To do by the owner: deploy on InfinityFree, manual test with another person, record checkpoints, native Kazakh review', 'Then: tag v1.0 and submit the MS Form'])
+    if img and (R / img).exists():
+        from PIL import Image
+        w_px, h_px = Image.open(R / img).size
+        box_w, box_h = 5.8, 5.2  # inches available right of the text
+        scale = min(box_w / w_px, box_h / h_px)
+        s.shapes.add_picture(str(R / img), Inches(7), Inches(1.5), width=Inches(w_px * scale), height=Inches(h_px * scale))
+slide('Personal website in three languages', ['Baidavletov Sanzhar, 24B030994, G26, KBTU', 'Slogan: From olympiad problems to engineering ones', 'https://minininja.infinityfree.me (InfinityFree, HTTPS)', 'Kazakh, Russian, English; built with Claude Code'], 'docs/evidence/deploy-laptop-ru.png')
+slide('Development history', ['2 Dec: requirements, design, first site version, 23 browser tests, AI code review (session 1, claude-sonnet-5-5)', '5 Dec: real facts from the owner, three redesign passes, deployment, live checks (session 2, claude-opus-5-5)', 'Every change committed with a meaningful message; tag v1.0 is the graded release'])
+slide('Key features', ['Home, Learning, Contact and a friendly 404 page', 'Language switch on every page, kept in the URL and the browser', 'Olympiad medals, completed courses, tutoring, projects (incl. the team store Fake)', 'Dark responsive design 320-1366 px; no forms, tracking or third-party requests'], 'docs/evidence/deploy-phone-kk.png')
+slide('Quality evidence', [f'{npass} of {len(tests)} automated test runs pass (local + deployed, Chromium)', 'Manual test: classmate, iPhone 15 Pro Max, Safari: all tasks done', 'AI code review: 11 accepted, 3 corrected, 5 rejected suggestions', 'Secret scan of files and history: nothing found; http redirects to https (301)'])
+slide('Challenges', ['First version had placeholders, a wrong course name and a foreign GitHub account: fixed with real facts', 'Host anti-bot page broke the 404 test; host re-encoded the photo (page weight test failed)', 'A browser kept an old cached i18n.js: fixed with versioned asset URLs', 'Lesson photos with students: blurred, then removed; no consent to publish'])
+slide('Report summary', ['T1-T3: 11 FR, 7 NFR, 10 user stories, privacy review, Mermaid diagrams, 7 design decisions', 'T4-T6: plain HTML/CSS/JS, i18n dictionaries, traceability AC to tests, security review', 'T7: 10 recorded AI exchanges, agentic review with decisions', 'T8: deployment evidence, reflection; limitations: AI-only Kazakh review, no checkpoints'])
 pr.save(R / 'submission/05_presentation.pptx')
 print('built')

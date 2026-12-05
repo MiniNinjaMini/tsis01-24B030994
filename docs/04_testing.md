@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All results below come from real runs on 2026-12-02 against a local server (`node tools/serve.cjs 8099`) with Chromium driven by Playwright (`tests/site.test.cjs`). Raw results: `tests/results-T.json`; table with steps, expected and actual values: `tests.csv`; screenshots: `evidence/`. **Not yet done:** tests on the deployed site, tests in Firefox/Safari, manual testing with another person (see below).
+All results below come from real runs (first on 2026-12-02, last re-run on 2026-12-05) against a local server (`node tools/serve.cjs 8099`) with Chromium driven by Playwright (`tests/site.test.cjs`). Raw results: `tests/results-T.json`; table with steps, expected and actual values: `tests.csv`; screenshots: `evidence/`. **Also done on 2026-12-05:** the same suite against the deployed site (`tests/results-D.json`, 23/23, see `06_deployment.md`) and manual testing with another person on iPhone/Safari (below). **Not done:** automated runs in Firefox and WebKit (the browser download did not finish on this machine).
 
 ## Automated checks
 23 tests, 23 PASS, 0 FAIL in the final run. Every acceptance criterion AC-01..AC-11 has at least one test.
@@ -31,16 +31,16 @@ All results below come from real runs on 2026-12-02 against a local server (`nod
 | T-22 | AC-09 | accessibility | PASS | 2026-12-02 |
 | T-23 | AC-07 | i18n | PASS | 2026-12-02 |
 
-Coverage by area: navigation (T-06..T-08, T-20), three-language switching (T-01..T-03, T-21), responsive layouts at 320/375/768/1280 px (T-04, T-05), links and assets (T-15), error handling/404 (T-16), accessibility and contrast in light and dark (T-12, T-13, T-22), forms (none exist, so no form tests), browser compatibility (Chromium only), security and privacy (T-11, T-17), console errors (T-18), performance (T-19), translations (T-10, T-23).
+Coverage by area: navigation (T-06..T-08, T-20), three-language switching (T-01..T-03, T-21), responsive layouts at 320/375/768/1280 px (T-04, T-05), links and assets (T-15), error handling/404 (T-16), accessibility and contrast in light and dark (T-12, T-13, T-22), forms (none exist, so no form tests), browser compatibility (automated: Chromium; manual: Safari on iOS, iPhone 15 Pro Max, 2026-12-05; Firefox not tested), security and privacy (T-11, T-17), console errors (T-18), performance (T-19), translations (T-10, T-23).
 
 Are the tests able to fail? Six deliberate breakages were tried (`evidence/mutation_checks.txt`): five were caught at once; one (image without alt) was **missed** and the test was improved until it was caught.
 
 ## Manual user testing
-**Not done yet.** Required: at least one other person. Protocol for the owner: give a classmate a phone and a laptop link (after deployment); ask them to (1) switch to each language on every page, (2) find the subjects and the contact method without help, (3) rotate the phone, (4) report anything confusing. Record name or role (no private data), date, device, findings and corrections in the table below.
+Held on **2026-12-05** with one other person, on the deployed site https://minininja.infinityfree.me. Protocol: the tester got only the link and these tasks, without hints: (1) switch to KZ, RU and EN and move between pages, (2) find where the owner studies and his major, (3) find the completed subjects, (4) find the olympiad medals, (5) find how to contact the owner, (6) open and close the phone menu, (7) rotate the phone, (8) say what was unclear, inconvenient or ugly. The result was reported to the owner and written down by the agent from his message.
 
 | Date | Tester (role) | Device / browser | Tasks | Findings | Correction |
 | --- | --- | --- | --- | --- | --- |
-| (not yet held) | | | | | |
+| 2026-12-05 | Classmate from the Software Engineering course | iPhone 15 Pro Max, Safari (iOS) | 1-8 above | All tasks completed. Tester's words: "сайт свой функционал выполняет, значит жаловаться не на что. объекты при поворотах не едут" (the site does what it should, nothing to complain about; nothing shifts when the phone is rotated) | None needed |
 
 ## Defects and corrections
 | # | Defect | How found | Correction | Evidence |

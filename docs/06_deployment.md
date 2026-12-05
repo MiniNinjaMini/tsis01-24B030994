@@ -8,13 +8,13 @@
 - No other service, CDN or font host is used.
 
 ## Public URL
-{{SITE_URL}}
+https://minininja.infinityfree.me
 
 ## Release tag
 `v1.0` (the 40-character SHA from `git rev-parse v1.0` goes into the MS Form).
 
 ## Launch date
-{{LAUNCH_DATE}}
+2026-12-05
 
 ## Steps that were done (InfinityFree)
 1. The owner created a free hosting account and the subdomain `minininja.infinityfree.me` (created 2026-12-05, directory `htdocs`).
@@ -55,7 +55,7 @@ Evidence: `docs/evidence/D-*.png`.
 | ru | `evidence/deploy-laptop-ru.png` | `evidence/deploy-phone-ru.png` |
 | en | `evidence/deploy-laptop-en.png` | `evidence/deploy-phone-en.png` |
 
-The screenshots were taken with Playwright (Chromium) at these viewport sizes, not on a physical phone. Manual testing on a real device is recorded in `04_testing.md` only if it took place.
+The screenshots were taken with Playwright (Chromium) at these viewport sizes, not on a physical phone. Manual testing on a real device (iPhone 15 Pro Max, Safari) is recorded in `04_testing.md`.
 
 ## Hosting limitations
 - Free accounts can be suspended by the host; there is no uptime guarantee.

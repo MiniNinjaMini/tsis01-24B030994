@@ -1,4 +1,4 @@
-URL: {{SITE_URL}}
+URL: https://minininja.infinityfree.me
 Commit: v1.0
 Test credentials: not required
-Known limitations: Contact by public GitHub profile only (no form, email or phone); Kazakh text awaiting native-speaker review; optional items (major, high school, hobbies, achievements) appear only when filled in; automated tests ran in Chromium only.
+Known limitations: Static HTML text is English; Kazakh and Russian text is applied by JavaScript (needs JavaScript enabled); Contact is by public GitHub profile and public email only: no contact form, no phone; Kazakh text was drafted by an AI assistant and reviewed by a second AI reviewer; no native-speaker review (owner's decision); Automated tests ran in Chromium only; Safari on iOS was checked by hand by one tester; Firefox was not tested; No teacher checkpoints were held (docs/08_checkpoints.md); Manual user testing was done with one person on one device (docs/04_testing.md).

@@ -4,7 +4,7 @@
 Baidavletov Sanzhar, ID 24B030994, group G26. Course: AI-Driven Software Engineering (CSCI2208), Kazakh-British Technical University (KBTU), Almaty.
 
 ## Links
-- Website (HTTPS): {{SITE_URL}}
+- Website (HTTPS): https://minininja.infinityfree.me
 - Repository: https://github.com/MiniNinjaMini/tsis01-24B030994 (renamed on 2026-12-05 from `MiniNinjaMini/Software-Engineering` to match the Submission Guide; the old address redirects)
 - Release tag: `v1.0`
 - Vibe-coding tool: Claude Code (Anthropic), model claude-sonnet-5-5
