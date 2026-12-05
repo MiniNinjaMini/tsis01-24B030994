@@ -1,15 +1,15 @@
 # Content, privacy and ethics
 
 ## Content inventory (kk, ru, en)
-Every text is in `src/assets/i18n.js` (81 keys, identical in kk, ru, en; test T-10).
+Every text is in `src/assets/i18n.js` (87 keys, identical in kk, ru, en; test T-10).
 
 | Section (`data-section`) | Page | Content | kk | ru | en | Source of the facts |
 | --- | --- | --- | --- | --- | --- | --- |
 | intro | Home | Greeting, KBTU, course project statement, two buttons, monogram picture | yes | yes | yes | Owner, course brief |
-| education | Home | KBTU, Almaty; major (Computing Systems and Software, VTiPO, School of Information Technology and Engineering); secondary school (TAMOS Education, private) | yes | yes | yes | Owner, in chat on 2026-12-05 |
-| plans | Home | Two goals (software engineering skills; responsible AI use) | yes | yes | yes | Draft by the AI from the course context; **owner must confirm** |
+| education | Home | KBTU, Almaty; major and year (Computing Systems and Software, VTiPO, 3rd year, School of Information Technology and Engineering); secondary school (TAMOS Education, private) | yes | yes | yes | Owner, in chat on 2026-12-05 |
+| plans | Home | Three goals (software engineering skills; responsible AI use; game development and cybersecurity, with "no practical experience yet") | yes | yes | yes | Goals 1-2: draft by the AI from the course context, **owner must confirm**; goal 3: owner on 2026-12-05 |
 | subjects | Learning | Six current-semester subjects with one-line descriptions | yes | yes | yes | Subjects named by the owner in the course workspace; descriptions are generic |
-| activities | Learning | Team workflow practice; Philosophy short film; hobbies (board games and video games). Optional: achievements | 3 items | 3 items | 3 items | Owner's coursework; hobbies from the owner on 2026-12-05; achievements **not provided, hidden** |
+| activities | Learning | Team workflow practice; Philosophy short film; school olympiad achievements (national team, APMO, Silk Road, IZhO prizes); jury and organiser (AMB, NSB, IZhO); olympiad maths tutor (NIS network, private lessons); hobbies | 6 items | 6 items | 6 items | Owner's coursework; everything else stated by the owner in chat on 2026-12-05 (not independently verified) |
 | projects | Learning | Smart Campus Room Availability Checker; Event Registration Service; this site | yes | yes | yes | Owner's course work; first link is a public repository |
 | contact | Contact | GitHub profile link and public email; no phone, address | yes | yes | yes | Owner's public GitHub username and email chosen by the owner on 2026-12-05 |
 | privacy | Contact | What the site stores and publishes | yes | yes | yes | This document |
@@ -25,7 +25,7 @@ External items: **none**. No photograph, certificate, icon, font file, CDN scrip
 | Current subject names | public | Not sensitive; descriptions are generic and contain no grades |
 | Course projects, public repository link | public | Already public; links only when safe |
 | GitHub username | public | The contact method |
-| Major, secondary school, hobbies | public | Course asks for them; supplied by the owner on 2026-12-05 |
+| Major, year, secondary school, hobbies, olympiad achievements, jury roles, tutoring work, interests | public | Course asks for them; supplied by the owner on 2026-12-05. No students, places of lessons or prices are named |
 | Email (taco.2006@mail.ru) | public | The owner chose to publish it as a second contact method on 2026-12-05 (risk: spam) |
 | Student ID, group | omitted from the site | Private identifier; used only in the submission form. The owner asked not to show the group (it belongs to a single course) |
 | Phone, home address | omitted | Course rule and privacy |

@@ -16,7 +16,6 @@
   "known_limitations": [
     "Static HTML text is English; Kazakh and Russian text is applied by JavaScript (needs JavaScript enabled)",
     "Contact is by public GitHub profile and public email only: no contact form, no phone",
-    "Achievements are not listed (none supplied by the owner)",
     "Kazakh text was drafted by an AI assistant and reviewed by a second AI reviewer; no native-speaker review (owner's decision)",
     "Automated tests ran in Chromium only",
     "Manual testing with another person and teacher checkpoints are recorded only if they took place (see docs/04_testing.md and docs/08_checkpoints.md)"
