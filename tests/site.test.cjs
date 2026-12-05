@@ -18,7 +18,7 @@ fs.mkdirSync(EVID, { recursive: true });
 const LANGS = ['kk', 'ru', 'en'];
 const PAGES = ['index.html', 'learning.html', 'contact.html'];
 const SECTIONS = ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy'];
-const H1 = { kk: /[әіңғүұқөһ]|Сәлем/i, ru: /Привет|Учёба|Предметы|Контакты/, en: /Hi, I'm|Subjects|Contact/ };
+const H1 = { kk: /[әіңғүұқөһ]/i, ru: /олимпиадных задач|Учёба|Предметы|Контакты/, en: /olympiad problems|Subjects|Contact/ };
 
 const tests = [];
 const test = (ac, category, steps, expected, fn) => tests.push({ ac, category, steps, expected, fn });

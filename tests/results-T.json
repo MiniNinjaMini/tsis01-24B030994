@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:8099",
   "browser": "chromium chromium",
-  "run_at": "2026-12-05T08:53:54.499Z",
+  "run_at": "2026-12-05T09:14:11.186Z",
   "results": [
     {
       "test_id": "T-01",
@@ -9,7 +9,7 @@
       "category": "language",
       "steps": "Open home page, click RU",
       "expected": "Russian h1 and <html lang=\"ru\">",
-      "actual": "html lang=ru; h1=\"Привет, я Санжар Байдавлетов.\"",
+      "actual": "html lang=ru; h1=\"От олимпиадных задач к инженерным.\"",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": "docs/evidence/T-01.png"
@@ -20,7 +20,7 @@
       "category": "language",
       "steps": "Open home page, click KK",
       "expected": "Kazakh h1 and <html lang=\"kk\">",
-      "actual": "html lang=kk; h1=\"Сәлем! Мен — Санжар Байдавлетов.\"",
+      "actual": "html lang=kk; h1=\"Олимпиадалық есептерден инженерлік есептерге.\"",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": "docs/evidence/T-02.png"
@@ -31,7 +31,7 @@
       "category": "language",
       "steps": "Open home page, click RU then EN",
       "expected": "English h1 and <html lang=\"en\">",
-      "actual": "html lang=en; h1=\"Hi, I'm Sanzhar Baidavletov.\"; aria-pressed(EN)=true",
+      "actual": "html lang=en; h1=\"From olympiad problems to engineering ones.\"; aria-pressed(EN)=true",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": "docs/evidence/T-03.png"
@@ -108,7 +108,7 @@
       "category": "i18n",
       "steps": "Compare dictionary keys and look for untranslated strings",
       "expected": "Same keys in kk, ru, en; no kk/ru string equal to its English text (except names and \"GitHub\"/product names)",
-      "actual": "92 keys, kk/ru/en identical key sets, no untranslated strings",
+      "actual": "106 keys, kk/ru/en identical key sets, no untranslated strings",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""
@@ -207,7 +207,7 @@
       "category": "performance",
       "steps": "Sum transferred bytes of home page with all assets; count requests",
       "expected": "Under 120 KB and no third-party requests",
-      "actual": "52.1 KB, hosts: 127.0.0.1:8099",
+      "actual": "57.4 KB, hosts: 127.0.0.1:8099",
       "result": "PASS",
       "date": "2026-12-05",
       "evidence": ""

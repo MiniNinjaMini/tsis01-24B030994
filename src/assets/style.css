@@ -118,6 +118,41 @@ main{counter-reset:sec}
 .note{color:var(--muted);font-size:.92rem;font-family:var(--mono)}
 .lead+.cards{margin-top:20px}
 [hidden]{display:none!important}
+/* olympiad medals */
+.medals-grid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.medal{position:relative;background:var(--card);border:1px solid var(--line);padding:22px 20px 18px;overflow:hidden}
+.medal::before{content:"";position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;opacity:.9;box-shadow:inset 0 0 0 6px rgba(255,255,255,.18)}
+.medal.silver::before{background:radial-gradient(circle at 35% 35%,#fff,#c9ced8 45%,#7d8596)}
+.medal.bronze::before{background:radial-gradient(circle at 35% 35%,#ffe2c2,#d08a4c 45%,#7a4320)}
+.medal.prize::before{background:radial-gradient(circle at 35% 35%,#e9ddff,var(--accent) 45%,var(--accent-strong))}
+.medal p{margin:0}
+.m-year{font:700 .85rem var(--mono);color:var(--teal);letter-spacing:.08em}
+.m-res{font:800 1.9rem/1.1 var(--sans);letter-spacing:-.02em;margin-top:10px!important}
+.medal.silver .m-res{color:#dfe3ea}.medal.bronze .m-res{color:#f0b37e}.medal.prize .m-res{color:var(--accent)}
+.m-deg{font:.78rem var(--mono);color:var(--muted)}
+.medal h3{font-size:.98rem;font-weight:600;margin:14px 0 4px;color:var(--ink)}
+.m-grade{font:.78rem var(--mono);color:var(--muted)}
+
+/* compact subjects */
+.cards.compact{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.cards.compact .card{display:flex;align-items:center;gap:16px;padding:16px 18px}
+.cards.compact .card::before{margin:0;flex:none;width:48px;height:48px;font-size:1.05rem}
+.cards.compact h3{margin:0;font-size:1rem;overflow-wrap:normal;hyphens:auto}
+
+/* featured project */
+.card.featured{grid-column:1/-1;padding:32px;background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(23,23,31,.9) 55%);border-color:rgba(182,156,255,.45)}
+.card.featured h3{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.02em}
+.card.featured>p{max-width:62ch}
+.figs{list-style:none;margin:22px 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.figs li{border-left:2px solid var(--accent-strong);padding:2px 0 2px 14px;display:flex;flex-direction:column}
+.figs b{font:800 clamp(1.6rem,3.6vw,2.4rem)/1.1 var(--sans);color:var(--ink)}
+.figs span{font:.78rem/1.4 var(--mono);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px!important}
+.chips span{font:600 .75rem var(--mono);padding:5px 10px;border:1px solid var(--line);color:var(--teal)}
+
+/* contact tiles */
+[data-section="contact"] .btn{display:flex;justify-content:space-between;width:100%;max-width:560px;padding:22px 24px;font-size:1.05rem;min-height:72px}
+[data-section="contact"] .btn::after{content:"↗" / "";font-size:1.3rem}
 
 /* footer */
 .site-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font:.85rem var(--mono)}
@@ -125,6 +160,8 @@ main{counter-reset:sec}
 .foot p{margin:0}
 
 @media (max-width:760px){
+  .figs{grid-template-columns:1fr 1fr}
+  .card.featured{padding:24px 20px}
   body{font-size:16px}
   .menu-btn{display:inline-block}
   .nav{display:none;flex-basis:100%;flex-direction:column;gap:0;padding-top:6px}
